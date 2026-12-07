@@ -5,17 +5,22 @@ product changes affect medical device labels, with full traceability.
 
 ## Current stage
 
-**Stage 0: Source document design.** We are designing five synthetic, traceable
-source documents (fields, relationships, evidence references, validation rules):
+**Stage 0: Source document design — specifications revised after the audit.**
+The synthetic, traceable source documents are specified in `docs/source-docs/`:
 
 1. Product Specification
 2. Engineering Change Order (ECO)
 3. Label Content Specification
 4. Regulatory Traceability Matrix
 5. Label Configuration Matrix
+6. Reference Data (shared markets, languages, packaging, symbols, roles)
 
+- Audit: `docs/architecture/01-source-document-consistency-report.md`; resolution:
+  `docs/architecture/02-consistency-report-resolution.md`.
+- Accepted ADRs in `docs/decisions/` (ADR-0001 to ADR-0003) are binding.
+- Next: Impact Engine classification rules and report contract in
+  `docs/impact-engine/` (open item O-4), then the synthetic YAML data files.
 - Do NOT implement the Impact Engine or any application code yet.
-- Design output goes in `docs/source-docs/`.
 - Update this section when the stage changes.
 
 ## Synthetic data notice
@@ -92,10 +97,10 @@ Artwork Verification, Workflow.
 
 ```
 docs/
-  architecture/    # System architecture docs (keep up to date)
+  architecture/    # Architecture docs, audit report and its resolution
   decisions/       # Architecture Decision Records (ADR-NNNN-title.md)
-  impact-engine/   # Impact Engine design
-  source-docs/     # Source document designs and schemas
+  impact-engine/   # Impact Engine design (next phase)
+  source-docs/     # Source document specifications (README + 01–06)
 ```
 
 Extend this section as code directories are added.

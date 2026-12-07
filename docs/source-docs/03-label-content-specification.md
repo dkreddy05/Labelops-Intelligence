@@ -1,142 +1,142 @@
 # 03 — Label Content Specification (LCS)
 
 > **SYNTHETIC — NOT REAL DATA.** All label text, symbols and links below are
-> illustrative prototypes. Symbol IDs are synthetic placeholders, not
-> references to any real symbol standard.
+> illustrative prototypes. Symbol IDs are synthetic placeholders defined in
+> [REF](06-reference-data.md), not references to any real symbol standard.
 
-Shared conventions are defined in the [overview](README.md). This file only
-adds what is specific to the Label Content Specification.
+Shared conventions are defined in the [overview](README.md). This file adds
+only what is specific to the Label Content Specification.
 
 ## 1. Purpose
 
 The LCS is the **source of truth for what the label says, and why**. It lists
-every label element (a piece of text, a symbol or a data field) and declares
-which Product Specification parameter each element is **derived from**.
+every label element (text, symbol or data field) and declares which PS
+parameter each element is **derived from**.
 
-The `DERIVED_FROM` links in this document are the bridge between a product
-change and the label. The Impact Engine will follow them from the changed
-parameter to the affected elements.
+`DERIVED_FROM` links connect a product change to the label. The Impact Engine
+follows them from the changed parameter to the affected elements.
 
 | Item | Value |
 |---|---|
 | Doc ID | `LCS-CF3018` |
 | `doc_type` | `LABEL_CONTENT_SPEC` |
-| Owner (role) | Labeling |
-| Approvers (roles) | Labeling lead, Regulatory Affairs |
-| Master language | English (`LANG-en`). Translations are owned by the Translation module, not this document. |
+| Owner role | `LABELING_LEAD` |
+| Approver roles | `LABELING_LEAD`, `REGULATORY_AFFAIRS_LEAD` |
+| Master language | `LANG-en`. Translations belong to the Translation module |
+
+Approving an LCS revision releases the document. It does **not** verify the
+judgement-based links inside it (README §5.2).
 
 ## 2. Structure
 
 ```
 LCS document
-├── header                  (common header, see README §6)
-├── product_spec            (the PS revision this LCS is based on)
-├── label_elements[]        (text, symbols, data fields)
-│   └── derived_from[]      (links to PS parameters, each with a verification block)
-└── non_label_parameters[]  (PS parameters explicitly assessed as not label-relevant)
+├── header                  (README §6)
+├── product_spec            (document reference to the PS revision)
+├── label_elements[]
+│   └── derived_from[]      (one entry per DERIVED_FROM link, each with its own link_id)
+└── non_label_parameters[]  (parameters assessed as not label-relevant)
 ```
 
-### 2.1 `product_spec`
+### 2.1 `label_elements[]`
 
 | Field | Type | Required | Rule |
 |---|---|---|---|
-| `product_spec` | evidence ref | yes | A `RELEASED` PS revision, e.g. `PS-CF3018@B` |
-
-### 2.2 `label_elements[]`
-
-| Field | Type | Required | Rule |
-|---|---|---|---|
-| `element_id` | string | yes | `LE-<NNN>`, unique |
-| `name` | string | yes | Human-readable name |
+| `element_id` | string | yes | `LE-NNN`, unique |
+| `name` | string | yes | |
 | `element_type` | enum | yes | `TEXT`, `SYMBOL`, `DATA_FIELD` |
-| `master_text` | string | if `TEXT` | English master text. May contain `{PARAM-...}` placeholders. |
-| `value_map` | map | if `SYMBOL` | Parameter value → synthetic symbol ID, e.g. `EO: SYM-SYN-STERILE-EO` |
-| `data_source` | string | if `DATA_FIELD` | How the value is computed, e.g. `"manufacture date + PARAM-SHELF-LIFE"` |
-| `translatable` | boolean | yes | `true` for text that needs translation |
+| `master_text` | string | `TEXT` with a `DIRECT_VALUE` link | English master text; may contain `{PARAM-…}` placeholders |
+| `data_source` | string | if `DATA_FIELD` | How the value is computed |
+| `translatable` | boolean | yes | |
 | `derived_from` | list | yes | May be empty only if the element uses no product data (V-09) |
-| `no_requirement` | object | no | `{rationale, assessed_by_role, assessed_on}`. Only if no RTM requirement applies (V-10). |
+| `no_requirement` | assessment block | no | Only if no RTM requirement applies (README §5.3, V-10) |
 
-### 2.3 `derived_from[]`
+### 2.2 `derived_from[]`
 
-Each entry is one `DERIVED_FROM` relationship.
+Each entry is one `DERIVED_FROM` relationship with its own locator `LE-NNN/DF-NN`.
 
 | Field | Type | Required | Rule |
 |---|---|---|---|
-| `parameter` | evidence ref | yes | A PS parameter, e.g. `PS-CF3018@B#PARAM-STERIL-METHOD` |
+| `link_id` | string | yes | `DF-NN`, unique within the element |
+| `parameter` | item reference | yes | e.g. `PS-CF3018@B#PARAM-STERIL-METHOD` |
 | `derivation_type` | enum | yes | See below |
-| `verification` | block | yes | Shared verification block (README §5) |
+| `value_map` | map | if `CONDITIONAL` | Parameter value → content (below) |
+| `verification` | block | yes | README §5.2 |
 
-| `derivation_type` | Meaning | Example |
+| `derivation_type` | Meaning | Content definition |
 |---|---|---|
-| `DIRECT_VALUE` | The element displays the parameter value | "Sterilized using {PARAM-STERIL-METHOD}" |
-| `CONDITIONAL` | The parameter value selects the content | Symbol chosen through `value_map` |
-| `INDIRECT` | The content may depend on the parameter, but not mechanically | Storage guidance that might change with the sterilization process |
+| `DIRECT_VALUE` | The element shows the parameter value | `{PARAM-…}` placeholder in `master_text` |
+| `CONDITIONAL` | The parameter value selects the content | `value_map`. `SYMBOL` elements map to REF symbol IDs. `TEXT` elements map to a text or to `OMIT` (element not printed) |
+| `INDIRECT` | The content may depend on the parameter, but not mechanically | None. A human judges the effect. A `VERIFIED` `INDIRECT` link yields `REVIEW_REQUIRED` (D10) |
 
-### 2.4 `non_label_parameters[]`
+For `SYMBOL` elements, each `value_map` entry is also a `USES_SYMBOL`
+relationship with property `when_value`, evidenced by the same link locator.
 
-This is how rule V-15 is met explicitly. Every PS parameter must appear either
-in some element's `derived_from` or here.
+### 2.3 `non_label_parameters[]`
 
 | Field | Type | Required |
 |---|---|---|
-| `parameter` | evidence ref | yes |
-| `rationale` | string | yes |
-| `assessed_by_role` | string | yes |
-| `assessed_on` | date | yes |
+| `parameter` | item reference | yes |
+| `assessment` | assessment block (README §5.3) | yes |
 
-## 3. Evidence references produced by the LCS
+## 3. Relationships and evidence
 
-| Target | Example |
+| Relationship | Evidence reference example |
 |---|---|
-| A label element | `LCS-CF3018@B#LE-011` |
-| A `DERIVED_FROM` link | The element entry that declares it, e.g. `LCS-CF3018@B#LE-011` |
+| `DERIVED_FROM` (Element → Parameter) | `LCS-CF3018@B#LE-014/DF-02` |
+| `USES_SYMBOL` (Element → Symbol, `when_value`) | `LCS-CF3018@B#LE-010/DF-01` |
+
+Because every link has its own locator, a verification decision in PostgreSQL
+(ADR-0002) always refers to exactly one link, e.g. `LCS-CF3018@B#LE-015/DF-02`.
 
 ## 4. LCS-specific validation rules
 
-These rules add to the cross-document rules V-01 to V-15 in the README.
+These add to README §7.3.
 
 | Rule | Check | Severity |
 |---|---|---|
-| LCS-01 | `product_spec` resolves to a `RELEASED` PS revision with the same `product_ref` | ERROR |
-| LCS-02 | `element_id`s unique | ERROR |
-| LCS-03 | Type-specific fields present (`master_text` / `value_map` / `data_source`) | ERROR |
-| LCS-04 | Every `{PARAM-...}` placeholder in `master_text` also appears in `derived_from` | ERROR |
-| LCS-05 | A `SYMBOL` `value_map` covers every `allowed_values` entry of its `CONDITIONAL` parameter | GAP |
-| LCS-06 | No parameter appears both in `derived_from` (non-`REJECTED`) and in `non_label_parameters` | ERROR |
-| LCS-07 | `origin: AI_SUGGESTED` links are not `VERIFIED` without a human `reviewer_role` (V-08) | ERROR |
-| LCS-08 | An element whose only links are `REJECTED` and which has no other product source is reported for review | GAP |
+| LCS-01 | `product_spec` is the PS revision in the manifest, with the same `product_ref` (V-16) | ERROR |
+| LCS-02 | `element_id` unique; `link_id` unique within its element | ERROR |
+| LCS-03 | Type-specific content present: `TEXT` has `master_text` or a `CONDITIONAL` `value_map`; `SYMBOL` has a `CONDITIONAL` link whose `value_map` targets REF symbols; `DATA_FIELD` has `data_source` | ERROR |
+| LCS-04 | Every `{PARAM-…}` placeholder in `master_text` has a matching `DIRECT_VALUE` link | ERROR |
+| LCS-05 | A `CONDITIONAL` `value_map` covers every `allowed_values` entry (`ENUM`) or both `true` and `false` (`BOOLEAN`) | GAP |
+| LCS-06 | No parameter is both covered by a non-`REJECTED` link and listed in `non_label_parameters` | ERROR |
+| LCS-07 | `value_map` symbol IDs resolve in REF (V-17) | ERROR |
 
-LCS-05 matters for ECO-1042: if the symbol map had no entry for `RADIATION`,
-there would be no defined new content for the change. That must be visible
-as a gap, not discovered later on the artwork.
+LCS-05 matters for ECO-1042. If a map had no entry for `RADIATION`, the new
+content would be undefined. That must surface as a gap before any artwork work starts.
 
 ## 5. Demo content: LCS-CF3018, revision B
 
-Based on `PS-CF3018@B`. All text is synthetic.
+Based on `PS-CF3018@B`. All text is synthetic. Final display wording is owned by Authoring.
 
-| Element | Type | Content (master) | `derived_from` | Verification |
-|---|---|---|---|---|
-| `LE-010` Sterilization symbol | SYMBOL | `EO → SYM-SYN-STERILE-EO`, `RADIATION → SYM-SYN-STERILE-R` | `PARAM-STERIL-METHOD` (CONDITIONAL) | VERIFIED |
-| `LE-011` Sterilization statement | TEXT | "Sterilized using {PARAM-STERIL-METHOD}." | `PARAM-STERIL-METHOD` (DIRECT_VALUE) | VERIFIED |
-| `LE-012` Single-use statement | TEXT | "For single use only." | `PARAM-SINGLE-USE` (CONDITIONAL) | VERIFIED |
-| `LE-013` Expiry date | DATA_FIELD | manufacture date + shelf life | `PARAM-SHELF-LIFE` (DIRECT_VALUE) | VERIFIED |
-| `LE-014` Storage statement | TEXT | "{PARAM-STORAGE-COND}." | `PARAM-STORAGE-COND` (DIRECT_VALUE) | VERIFIED |
-| | | | `PARAM-STERIL-METHOD` (INDIRECT) | **UNVERIFIED** (origin `AI_SUGGESTED`) |
-| `LE-015` "Do not resterilize" statement | TEXT | "Do not resterilize." | `PARAM-SINGLE-USE` (CONDITIONAL) | VERIFIED |
-| | | | `PARAM-STERIL-METHOD` (INDIRECT) | **REJECTED**: "Statement follows from single use, not from the method." |
+| Element | Type | Link | Parameter | Derivation | Content | Verification |
+|---|---|---|---|---|---|---|
+| `LE-010` Sterilization symbol | SYMBOL | `DF-01` | `PARAM-STERIL-METHOD` | CONDITIONAL | `EO → SYM-SYN-STERILE-EO`, `RADIATION → SYM-SYN-STERILE-R` | VERIFIED (HUMAN) |
+| `LE-011` Sterilization statement | TEXT | `DF-01` | `PARAM-STERIL-METHOD` | CONDITIONAL | `EO → "Sterilized using ethylene oxide."`, `RADIATION → "Sterilized using irradiation."` | VERIFIED (HUMAN) |
+| `LE-012` Single-use statement | TEXT | `DF-01` | `PARAM-SINGLE-USE` | CONDITIONAL | `true → "For single use only."`, `false → OMIT` | VERIFIED (HUMAN) |
+| `LE-013` Expiry date | DATA_FIELD | `DF-01` | `PARAM-SHELF-LIFE` | DIRECT_VALUE | `data_source`: manufacture date (lot record, outside the source documents) + shelf life | VERIFIED (HUMAN) |
+| `LE-014` Storage statement (cartons and IFUs) | TEXT | `DF-01` | `PARAM-STORAGE-COND` | DIRECT_VALUE | `"{PARAM-STORAGE-COND}."` | VERIFIED (HUMAN) |
+| | | `DF-02` | `PARAM-STERIL-METHOD` | INDIRECT | — | **UNVERIFIED** (AI_SUGGESTED) |
+| `LE-015` "Do not resterilize" statement | TEXT | `DF-01` | `PARAM-SINGLE-USE` | CONDITIONAL | `true → "Do not resterilize."`, `false → OMIT` | VERIFIED (HUMAN) |
+| | | `DF-02` | `PARAM-STERIL-METHOD` | INDIRECT | — | **REJECTED** (AI_SUGGESTED; "Statement follows from single use, not from the method.") |
 
-`non_label_parameters`: `PARAM-STENT-MATERIAL`, rationale "Not shown on
-labels in this synthetic demo", assessed by Labeling Specialist.
+Verified links were reviewed by `USR-SYN-05` (`LABELING_SPECIALIST`) on 2026-06-10.
+The rejection of `LE-015/DF-02` was made by `USR-SYN-06`
+(`REGULATORY_AFFAIRS_SPECIALIST`) on 2026-06-11.
 
-V-15 coverage check: every PS revision B parameter is accounted for.
+`non_label_parameters`: `PARAM-STENT-MATERIAL`. Rationale: "Not shown on labels
+in this synthetic demo". Assessed by `USR-SYN-05` (`LABELING_SPECIALIST`) on 2026-06-10.
 
-| Parameter | Accounted for by |
-|---|---|
-| `PARAM-STERIL-METHOD` | LE-010, LE-011 (and LE-014 unverified, LE-015 rejected) |
-| `PARAM-SINGLE-USE` | LE-012, LE-015 |
-| `PARAM-SHELF-LIFE` | LE-013 |
-| `PARAM-STORAGE-COND` | LE-014 |
-| `PARAM-STENT-MATERIAL` | `non_label_parameters` |
+V-15 coverage (README §5.4: at least one non-`REJECTED` link):
+
+| Parameter | Covered by | Not counted |
+|---|---|---|
+| `PARAM-STERIL-METHOD` | `LE-010/DF-01`, `LE-011/DF-01` (VERIFIED), `LE-014/DF-02` (UNVERIFIED) | `LE-015/DF-02` (REJECTED) |
+| `PARAM-SINGLE-USE` | `LE-012/DF-01`, `LE-015/DF-01` | — |
+| `PARAM-SHELF-LIFE` | `LE-013/DF-01` | — |
+| `PARAM-STORAGE-COND` | `LE-014/DF-01` | — |
+| `PARAM-STENT-MATERIAL` | `non_label_parameters` | — |
 
 ### Illustrative YAML (shape only)
 
@@ -147,16 +147,19 @@ title: CardioFlow Coronary Stent — Label Content Specification
 revision: B
 status: RELEASED
 effective_date: 2026-06-15
-supersedes: A
+supersedes: LCS-CF3018@A
 product_ref: CF-3018
+owner_role: LABELING_LEAD
 synthetic: true
 synthetic_notice: "SYNTHETIC — NOT REAL DATA"
 approvals:
-  - role: Labeling Lead
-    name: "Synthetic Approver 3"
+  - approval_id: APR-SYN-0001
+    role: LABELING_LEAD
+    approver_id: USR-SYN-03
     date: 2026-06-12
-  - role: Regulatory Affairs
-    name: "Synthetic Approver 4"
+  - approval_id: APR-SYN-0002
+    role: REGULATORY_AFFAIRS_LEAD
+    approver_id: USR-SYN-04
     date: 2026-06-13
 change_history:
   - revision: A
@@ -172,18 +175,20 @@ label_elements:
   - element_id: LE-010
     name: Sterilization symbol
     element_type: SYMBOL
-    value_map:
-      EO: SYM-SYN-STERILE-EO
-      RADIATION: SYM-SYN-STERILE-R
     translatable: false
     derived_from:
-      - parameter: PS-CF3018@B#PARAM-STERIL-METHOD
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-STERIL-METHOD
         derivation_type: CONDITIONAL
+        value_map:
+          EO: SYM-SYN-STERILE-EO
+          RADIATION: SYM-SYN-STERILE-R
         verification:
           status: VERIFIED
-          reviewer_role: Labeling Specialist
-          reviewed_on: 2026-06-10
           origin: HUMAN
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
 
   - element_id: LE-014
     name: Storage statement
@@ -191,63 +196,74 @@ label_elements:
     master_text: "{PARAM-STORAGE-COND}."
     translatable: true
     derived_from:
-      - parameter: PS-CF3018@B#PARAM-STORAGE-COND
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-STORAGE-COND
         derivation_type: DIRECT_VALUE
         verification:
           status: VERIFIED
-          reviewer_role: Labeling Specialist
-          reviewed_on: 2026-06-10
           origin: HUMAN
-      - parameter: PS-CF3018@B#PARAM-STERIL-METHOD
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
+      - link_id: DF-02
+        parameter: PS-CF3018@B#PARAM-STERIL-METHOD
         derivation_type: INDIRECT
         verification:
           status: UNVERIFIED
           origin: AI_SUGGESTED
+          suggested_by: "AI-ASSIST-SYN 0.0 (synthetic placeholder)"
+          suggested_on: 2026-06-08
 
   - element_id: LE-015
     name: Do not resterilize statement
     element_type: TEXT
-    master_text: "Do not resterilize."
     translatable: true
     derived_from:
-      - parameter: PS-CF3018@B#PARAM-SINGLE-USE
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-SINGLE-USE
         derivation_type: CONDITIONAL
+        value_map:
+          true: "Do not resterilize."
+          false: OMIT
         verification:
           status: VERIFIED
-          reviewer_role: Labeling Specialist
-          reviewed_on: 2026-06-10
           origin: HUMAN
-      - parameter: PS-CF3018@B#PARAM-STERIL-METHOD
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
+      - link_id: DF-02
+        parameter: PS-CF3018@B#PARAM-STERIL-METHOD
         derivation_type: INDIRECT
         verification:
           status: REJECTED
-          reviewer_role: Regulatory Affairs Specialist
+          origin: AI_SUGGESTED
+          suggested_by: "AI-ASSIST-SYN 0.0 (synthetic placeholder)"
+          suggested_on: 2026-06-08
+          reviewer_role: REGULATORY_AFFAIRS_SPECIALIST
+          reviewer_id: USR-SYN-06
           reviewed_on: 2026-06-11
           rationale: "Statement follows from single use, not from the method."
-          origin: AI_SUGGESTED
   # ... LE-011, LE-012, LE-013 as in the table above
 
 non_label_parameters:
   - parameter: PS-CF3018@B#PARAM-STENT-MATERIAL
-    rationale: "Not shown on labels in this synthetic demo"
-    assessed_by_role: Labeling Specialist
-    assessed_on: 2026-06-10
+    assessment:
+      rationale: "Not shown on labels in this synthetic demo"
+      assessed_by_role: LABELING_SPECIALIST
+      assessed_by_id: USR-SYN-05
+      assessed_on: 2026-06-10
 ```
 
 ## 6. What this means for ECO-1042
 
 Following `DERIVED_FROM` links back from `PARAM-STERIL-METHOD`:
 
-| Element | Link status | Expected treatment |
-|---|---|---|
-| LE-010, LE-011 | VERIFIED | In scope, candidate `MUST_CHANGE` |
-| LE-014 | UNVERIFIED | In scope, `REVIEW_REQUIRED` (a human must confirm or reject the link) |
-| LE-015 | REJECTED | Not in scope, listed as an excluded link in the report |
-| LE-012, LE-013 | No link to this parameter | Not affected |
+| Link | Status | Derivation | Expected treatment |
+|---|---|---|---|
+| `LE-010/DF-01` | VERIFIED | CONDITIONAL | In scope, `MUST_CHANGE`. New content: `SYM-SYN-STERILE-R` |
+| `LE-011/DF-01` | VERIFIED | CONDITIONAL | In scope, `MUST_CHANGE`. New content: "Sterilized using irradiation." |
+| `LE-014/DF-02` | UNVERIFIED | INDIRECT | In scope, `REVIEW_REQUIRED`. A human must confirm or reject the link |
+| `LE-015/DF-02` | REJECTED | INDIRECT | Not in scope; listed as an excluded link |
+| `LE-012`, `LE-013` | — | — | No link to this parameter; not affected |
 
-The new content is already defined for both changed elements:
-- LE-010 maps `RADIATION` to `SYM-SYN-STERILE-R`.
-- LE-011 renders as "Sterilized using RADIATION."
-
-Display wording for the code (for example "radiation" rather than "RADIATION")
-belongs to Authoring and is out of scope for this document.
+The new content is already defined for both changed elements, so LCS-05 passes.
