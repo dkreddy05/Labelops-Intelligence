@@ -18,8 +18,11 @@ The synthetic, traceable source documents are specified in `docs/source-docs/`:
 - Audit: `docs/architecture/01-source-document-consistency-report.md`; resolution:
   `docs/architecture/02-consistency-report-resolution.md`.
 - Accepted ADRs in `docs/decisions/` (ADR-0001 to ADR-0003) are binding.
-- Next: Impact Engine classification rules and report contract in
-  `docs/impact-engine/` (open item O-4), then the synthetic YAML data files.
+- Knowledge graph design approved: `docs/architecture/03-knowledge-graph-design.md`
+  (decisions G1–G13). Its ADR extensions are pending ADR-0004.
+- Next: ADR-0004 (Neo4j graph model), then Impact Engine classification rules
+  and report contract in `docs/impact-engine/` (open item O-4), then the
+  synthetic YAML data files.
 - Do NOT implement the Impact Engine or any application code yet.
 - Update this section when the stage changes.
 
@@ -97,7 +100,7 @@ Artwork Verification, Workflow.
 
 ```
 docs/
-  architecture/    # Architecture docs, audit report and its resolution
+  architecture/    # Architecture docs, audit report, its resolution, graph design
   decisions/       # Architecture Decision Records (ADR-NNNN-title.md)
   impact-engine/   # Impact Engine design (next phase)
   source-docs/     # Source document specifications (README + 01–06)
