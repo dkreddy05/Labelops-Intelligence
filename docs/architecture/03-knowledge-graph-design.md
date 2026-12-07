@@ -1,8 +1,8 @@
 # Knowledge Graph Design — LabelOps Impact Engine
 
 > **Status: APPROVED design (2026-12-07).** Decisions G1–G13 were approved as
-> recommended (§13). The [ADR-EXT] items become binding only once recorded in
-> ADR-0004 (G13). No database, schema or code has been created. All data shown
+> recommended (§13). The [ADR-EXT] items are binding through
+> [ADR-0004](../decisions/ADR-0004-neo4j-graph-model.md). No database, schema or code has been created. All data shown
 > is **synthetic**. Graph connectivity is never a regulatory determination
 > (`docs/source-docs/README.md` §9).
 
@@ -26,7 +26,7 @@
 
 | Marker | Meaning |
 |---|---|
-| [ADR-EXT] | Extends an accepted ADR. Needs approval, ideally as ADR-0004 |
+| [ADR-EXT] | Extends an accepted ADR; recorded in ADR-0004 |
 | [DECISION Gx] | Decision recorded in §13 |
 
 ---
@@ -506,7 +506,7 @@ written. Follow-up work that remains open:
   supported on the pinned Neo4j version before phase 6.
 - **G6:** add the missing locators in a later source-document revision.
 - **G9:** set the value of N (retention days).
-- **G13:** write ADR-0004.
+- **G13:** done: [ADR-0004](../decisions/ADR-0004-neo4j-graph-model.md).
 
 | # | Decision | Options | Recommendation (approved) | Reviewers |
 |---|---|---|---|---|
