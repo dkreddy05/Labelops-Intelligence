@@ -1,0 +1,11 @@
+# Secrets and local configuration
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local tool output
+graphify-out/

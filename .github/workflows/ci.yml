@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-and-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run ruff check app tests
+      - run: uv run mypy app/db app/impact_engine app/api
+      - run: uv run pytest
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/ci-test-password
+        ports:
+          - 7687:7687
+          - 7474:7474
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: labelops
+          POSTGRES_PASSWORD: ci-test-password
+          POSTGRES_DB: labelops
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U labelops -d labelops"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      NEO4J_URI: bolt://localhost:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ci-test-password
+      NEO4J_DATABASE: neo4j
+      DATABASE_URL: postgresql+psycopg://labelops:ci-test-password@localhost:5432/labelops
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:7474 >/dev/null; then break; fi
+            sleep 2
+          done
+      - run: uv run alembic upgrade head
+      - run: uv run alembic check
+      - run: uv run pytest -m "neo4j or postgres"
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
