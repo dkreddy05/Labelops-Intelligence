@@ -165,8 +165,7 @@ describe("AppShell and Scope 5.1 navigation", () => {
     );
   });
 
-  // Temporarily excluded due to confirmed WSL2 Date.now() clock jumps triggering false Vitest 5000ms timeouts; re-enable once host clock is stabilized or verified on native Linux CI.
-  it.skip("renders ImpactRun detail route (/impact-engine/runs/:runId) with active Impact Engine nav", async () => {
+  it("renders ImpactRun detail route (/impact-engine/runs/:runId) with active Impact Engine nav", async () => {
     renderShell(["/impact-engine/runs/RUN-123"]);
     expect(await screen.findByRole("heading", { name: "ImpactRun Detail View" })).toBeVisible();
     expect(screen.getByText("RUN-123")).toBeVisible();
