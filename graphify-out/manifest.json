@@ -1,0 +1,968 @@
+{
+  "/mnt/c/Users/karth/Desktop/labelops/.github/workflows/ci.yml": {
+    "mtime": 1797006141.212958,
+    "seen": 1797008516.6297524,
+    "ast_hash": "b378a14db9145729f5b48427ea2934c0",
+    "semantic_hash": "b378a14db9145729f5b48427ea2934c0"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/alembic/env.py": {
+    "mtime": 1796833228.1934648,
+    "seen": 1797008516.629763,
+    "ast_hash": "d374169563d6510d327c9356e882ec51",
+    "semantic_hash": "d374169563d6510d327c9356e882ec51"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/alembic/versions/0001_initial_schema.py": {
+    "mtime": 1796897848.714562,
+    "seen": 1797008516.6297672,
+    "ast_hash": "75d2f6bdda8a21c7412730f56d9404f2",
+    "semantic_hash": "75d2f6bdda8a21c7412730f56d9404f2"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/alembic/versions/0002_impact_run_idempotency.py": {
+    "mtime": 1796897848.7471545,
+    "seen": 1797008516.6297698,
+    "ast_hash": "82fdd88b77d97a07b52810c69e70a933",
+    "semantic_hash": "82fdd88b77d97a07b52810c69e70a933"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/__init__.py": {
+    "mtime": 1796666190.4362304,
+    "seen": 1797008516.6297717,
+    "ast_hash": "07e8cf4d79807ad38c2c9a31e1cc1577",
+    "semantic_hash": "07e8cf4d79807ad38c2c9a31e1cc1577"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/api/__init__.py": {
+    "mtime": 1796833508.5001273,
+    "seen": 1797008516.6297739,
+    "ast_hash": "4b9348248844597ec1ce13bcfd424c34",
+    "semantic_hash": "4b9348248844597ec1ce13bcfd424c34"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/api/main.py": {
+    "mtime": 1797004866.7795563,
+    "seen": 1797008516.6297758,
+    "ast_hash": "709e7d42a0530a9daaf8f06b4415354f",
+    "semantic_hash": "709e7d42a0530a9daaf8f06b4415354f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/api/schemas.py": {
+    "mtime": 1796838763.1200688,
+    "seen": 1797008516.6297774,
+    "ast_hash": "95d780af57216c3ce1d183c0c325f0b3",
+    "semantic_hash": "95d780af57216c3ce1d183c0c325f0b3"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/config.py": {
+    "mtime": 1796836985.363818,
+    "seen": 1797008516.629779,
+    "ast_hash": "8b34ce4b42fd85355f73d37661f19392",
+    "semantic_hash": "8b34ce4b42fd85355f73d37661f19392"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/db/__init__.py": {
+    "mtime": 1796834747.3879359,
+    "seen": 1797008516.629781,
+    "ast_hash": "b5b7704762233a9e27cf6eb36c7e96b7",
+    "semantic_hash": "b5b7704762233a9e27cf6eb36c7e96b7"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/db/engine.py": {
+    "mtime": 1796835036.890684,
+    "seen": 1797008516.6297827,
+    "ast_hash": "c0b66a8249ca1139adb1966d5b77a5a3",
+    "semantic_hash": "c0b66a8249ca1139adb1966d5b77a5a3"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/db/models.py": {
+    "mtime": 1796897500.4429126,
+    "seen": 1797008516.6297848,
+    "ast_hash": "307095cbbf1ded59a10efd85c9335b88",
+    "semantic_hash": "307095cbbf1ded59a10efd85c9335b88"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/db/stores.py": {
+    "mtime": 1796898985.338579,
+    "seen": 1797008516.6297867,
+    "ast_hash": "1a3b6092a716a690a668db60c2368c7e",
+    "semantic_hash": "1a3b6092a716a690a668db60c2368c7e"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/governance.py": {
+    "mtime": 1796839446.0927272,
+    "seen": 1797008516.6297884,
+    "ast_hash": "f9e055bf8fb41978ef1f0fe497f0535f",
+    "semantic_hash": "f9e055bf8fb41978ef1f0fe497f0535f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_loader/__init__.py": {
+    "mtime": 1796666766.7880132,
+    "seen": 1797008516.62979,
+    "ast_hash": "a74a3841c4aa76473de3ec454c30e273",
+    "semantic_hash": "a74a3841c4aa76473de3ec454c30e273"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_loader/checksum.py": {
+    "mtime": 1796666759.0198548,
+    "seen": 1797008516.6297917,
+    "ast_hash": "3b3b326ab4e3b835b8e2a77dcdd69b8f",
+    "semantic_hash": "3b3b326ab4e3b835b8e2a77dcdd69b8f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_loader/loader.py": {
+    "mtime": 1796898985.66542,
+    "seen": 1797008516.6297936,
+    "ast_hash": "79b2e4dbc4bbb049367512edc9310b88",
+    "semantic_hash": "79b2e4dbc4bbb049367512edc9310b88"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_loader/projection.py": {
+    "mtime": 1796666758.300102,
+    "seen": 1797008516.6297953,
+    "ast_hash": "e3bd465f76e9f67af3667703e07a45a6",
+    "semantic_hash": "e3bd465f76e9f67af3667703e07a45a6"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_loader/schema.py": {
+    "mtime": 1796666866.411096,
+    "seen": 1797008516.6297972,
+    "ast_hash": "207b8d1e2ff98b746ce70038af536f0c",
+    "semantic_hash": "207b8d1e2ff98b746ce70038af536f0c"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_query/__init__.py": {
+    "mtime": 1796666919.2552595,
+    "seen": 1797008516.629799,
+    "ast_hash": "212ae7ff601d4998656b8754ae67d744",
+    "semantic_hash": "212ae7ff601d4998656b8754ae67d744"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_query/candidates.py": {
+    "mtime": 1796666915.0798702,
+    "seen": 1797008516.6298008,
+    "ast_hash": "4b5ecd2a12e02c6f5a32293e260612d6",
+    "semantic_hash": "4b5ecd2a12e02c6f5a32293e260612d6"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_query/gaps.py": {
+    "mtime": 1796666914.4115212,
+    "seen": 1797008516.6298025,
+    "ast_hash": "f66a4c251bb775b004eb8c3fb9f29c34",
+    "semantic_hash": "f66a4c251bb775b004eb8c3fb9f29c34"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/graph_query/repository.py": {
+    "mtime": 1796666913.7215755,
+    "seen": 1797008516.6298048,
+    "ast_hash": "223ec1889abb7edeec3510ec84a02ce0",
+    "semantic_hash": "223ec1889abb7edeec3510ec84a02ce0"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/impact_engine/__init__.py": {
+    "mtime": 1796833339.342724,
+    "seen": 1797008516.6298065,
+    "ast_hash": "2e54a70dce34c6b03691682c10b4b35e",
+    "semantic_hash": "2e54a70dce34c6b03691682c10b4b35e"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/impact_engine/classifier.py": {
+    "mtime": 1796833508.3783407,
+    "seen": 1797008516.6298084,
+    "ast_hash": "5e86024b746528ed1551f81a4114b9fd",
+    "semantic_hash": "5e86024b746528ed1551f81a4114b9fd"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/impact_engine/gap_eval.py": {
+    "mtime": 1796833545.9887266,
+    "seen": 1797008516.62981,
+    "ast_hash": "7cec168e7c8e4e804a694f64dbd0c135",
+    "semantic_hash": "7cec168e7c8e4e804a694f64dbd0c135"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/impact_engine/models.py": {
+    "mtime": 1796897536.176783,
+    "seen": 1797008516.629812,
+    "ast_hash": "f2e88a39ba1f8b78a7f3ef85e0ce5e3a",
+    "semantic_hash": "f2e88a39ba1f8b78a7f3ef85e0ce5e3a"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/impact_engine/overlay.py": {
+    "mtime": 1796833339.4429712,
+    "seen": 1797008516.6298137,
+    "ast_hash": "240df9fe730e9d2ea0b7edc70a5d105f",
+    "semantic_hash": "240df9fe730e9d2ea0b7edc70a5d105f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/impact_engine/service.py": {
+    "mtime": 1796898985.9547634,
+    "seen": 1797008516.6298156,
+    "ast_hash": "6b1c6a647a5bd284ba748ce9aaf2033f",
+    "semantic_hash": "6b1c6a647a5bd284ba748ce9aaf2033f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/source_docs/__init__.py": {
+    "mtime": 1796666191.0584867,
+    "seen": 1797008516.6298172,
+    "ast_hash": "88ab1402ca6946a6bc1487a90607c90a",
+    "semantic_hash": "88ab1402ca6946a6bc1487a90607c90a"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/source_docs/ids.py": {
+    "mtime": 1796666184.7962103,
+    "seen": 1797008516.6298192,
+    "ast_hash": "455265d32eb6416d573008cb6cebc41a",
+    "semantic_hash": "455265d32eb6416d573008cb6cebc41a"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/source_docs/manifest.py": {
+    "mtime": 1796666658.2306306,
+    "seen": 1797008516.6298208,
+    "ast_hash": "084d3d67e0610cc00f86fa73e0e82645",
+    "semantic_hash": "084d3d67e0610cc00f86fa73e0e82645"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/source_docs/models.py": {
+    "mtime": 1796666335.743031,
+    "seen": 1797008516.6298225,
+    "ast_hash": "83c3af3b136b8ea222233ead48aeaa12",
+    "semantic_hash": "83c3af3b136b8ea222233ead48aeaa12"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/source_docs/reader.py": {
+    "mtime": 1796666697.3646512,
+    "seen": 1797008516.6298242,
+    "ast_hash": "6ca08945d6ef45c7adbdf0143158fe71",
+    "semantic_hash": "6ca08945d6ef45c7adbdf0143158fe71"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/source_docs/validation/__init__.py": {
+    "mtime": 1796666463.992596,
+    "seen": 1797008516.629826,
+    "ast_hash": "04b146cc068d2d6466b95e99ea2e2096",
+    "semantic_hash": "04b146cc068d2d6466b95e99ea2e2096"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/source_docs/validation/result.py": {
+    "mtime": 1796666373.3016543,
+    "seen": 1797008516.6298277,
+    "ast_hash": "8976ec5beb107d69dda2bd15444b9d9f",
+    "semantic_hash": "8976ec5beb107d69dda2bd15444b9d9f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/app/source_docs/validation/rules.py": {
+    "mtime": 1796666453.9882698,
+    "seen": 1797008516.6298294,
+    "ast_hash": "e27865e246d6969f69577094ba2f1978",
+    "semantic_hash": "e27865e246d6969f69577094ba2f1978"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/pyproject.toml": {
+    "mtime": 1796833546.110058,
+    "seen": 1797008516.629831,
+    "ast_hash": "5ffbd7e3581bb58ed35b8a768f914294",
+    "semantic_hash": "5ffbd7e3581bb58ed35b8a768f914294"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/scripts/_common.py": {
+    "mtime": 1796666975.762694,
+    "seen": 1797008516.6298332,
+    "ast_hash": "cccdd7adc8a9d644adc9d05be2507bf9",
+    "semantic_hash": "cccdd7adc8a9d644adc9d05be2507bf9"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/scripts/apply_schema.py": {
+    "mtime": 1796667435.6166582,
+    "seen": 1797008516.629835,
+    "ast_hash": "cdb5a044860a6e3a02b43fcd6deb01e7",
+    "semantic_hash": "cdb5a044860a6e3a02b43fcd6deb01e7"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/scripts/freeze_manifest.py": {
+    "mtime": 1796666961.0247364,
+    "seen": 1797008516.6298366,
+    "ast_hash": "0c1d3d969b47523872c362672216f3a2",
+    "semantic_hash": "0c1d3d969b47523872c362672216f3a2"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/scripts/load_graph.py": {
+    "mtime": 1796666962.316196,
+    "seen": 1797008516.6298382,
+    "ast_hash": "ee6f104ecedfc2d5218d8183f9a1fbb1",
+    "semantic_hash": "ee6f104ecedfc2d5218d8183f9a1fbb1"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/scripts/reset_graph.py": {
+    "mtime": 1796666962.9337573,
+    "seen": 1797008516.62984,
+    "ast_hash": "7d6cf67c0dec062eeb0b3631e782ccf8",
+    "semantic_hash": "7d6cf67c0dec062eeb0b3631e782ccf8"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/scripts/show_candidates.py": {
+    "mtime": 1796666976.4972918,
+    "seen": 1797008516.629843,
+    "ast_hash": "a67db36bcbc91890806a59cb2cb4242b",
+    "semantic_hash": "a67db36bcbc91890806a59cb2cb4242b"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/scripts/validate_docs.py": {
+    "mtime": 1796666960.4081192,
+    "seen": 1797008516.6298447,
+    "ast_hash": "5f468a75992820a06fbe3e31f69d830f",
+    "semantic_hash": "5f468a75992820a06fbe3e31f69d830f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/__init__.py": {
+    "mtime": 1796667105.5544057,
+    "seen": 1797008516.6298466,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/conftest.py": {
+    "mtime": 1796833168.5387893,
+    "seen": 1797008516.6298482,
+    "ast_hash": "152e5e19877ead47876e19d2910dec78",
+    "semantic_hash": "152e5e19877ead47876e19d2910dec78"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/integration/__init__.py": {
+    "mtime": 1796667289.579394,
+    "seen": 1797008516.6298501,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/integration/conftest.py": {
+    "mtime": 1796667290.2311504,
+    "seen": 1797008516.6298518,
+    "ast_hash": "c38eba7723e32d7729c0fb29195fb5cf",
+    "semantic_hash": "c38eba7723e32d7729c0fb29195fb5cf"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/integration/test_graph_neo4j.py": {
+    "mtime": 1796667290.8932781,
+    "seen": 1797008516.6298537,
+    "ast_hash": "d4556742009d050ac66de8eef00d0683",
+    "semantic_hash": "d4556742009d050ac66de8eef00d0683"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/integration/test_impact_e2e.py": {
+    "mtime": 1796898922.396245,
+    "seen": 1797008516.6298554,
+    "ast_hash": "57d5e63ea723d7354dc4a5b3395cbd40",
+    "semantic_hash": "57d5e63ea723d7354dc4a5b3395cbd40"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/integration/test_postgres.py": {
+    "mtime": 1796898278.4309623,
+    "seen": 1797008516.6298573,
+    "ast_hash": "b1a9d29c750943b4a63c5e00fa39334c",
+    "semantic_hash": "b1a9d29c750943b4a63c5e00fa39334c"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/support.py": {
+    "mtime": 1796838782.4509583,
+    "seen": 1797008516.6298587,
+    "ast_hash": "77c081e51afdd2abffaa94fe01adc7aa",
+    "semantic_hash": "77c081e51afdd2abffaa94fe01adc7aa"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/__init__.py": {
+    "mtime": 1796667115.83183,
+    "seen": 1797008516.6298609,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_api.py": {
+    "mtime": 1797004816.9642103,
+    "seen": 1797008516.6298625,
+    "ast_hash": "e7c08b9f77bfe611796e7cfe5e2f0ab0",
+    "semantic_hash": "e7c08b9f77bfe611796e7cfe5e2f0ab0"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_db_stores.py": {
+    "mtime": 1796898921.244652,
+    "seen": 1797008516.6298645,
+    "ast_hash": "967f0f7cb10287a319bc52a44861e2f1",
+    "semantic_hash": "967f0f7cb10287a319bc52a44861e2f1"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_defects.py": {
+    "mtime": 1796667233.7957268,
+    "seen": 1797008516.6298661,
+    "ast_hash": "e343accded53379914fa9649555b9f4f",
+    "semantic_hash": "e343accded53379914fa9649555b9f4f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_governance.py": {
+    "mtime": 1796839165.836727,
+    "seen": 1797008516.629868,
+    "ast_hash": "3a2e37284156edf86a2dd1ba793051e1",
+    "semantic_hash": "3a2e37284156edf86a2dd1ba793051e1"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_graph_guards.py": {
+    "mtime": 1796667199.8407073,
+    "seen": 1797008516.62987,
+    "ast_hash": "d3c6ffed9535a36f790416d30b748ad3",
+    "semantic_hash": "d3c6ffed9535a36f790416d30b748ad3"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_ids.py": {
+    "mtime": 1796667106.3402252,
+    "seen": 1797008516.6298716,
+    "ast_hash": "d90896a78e6a739f0122cc536463c23a",
+    "semantic_hash": "d90896a78e6a739f0122cc536463c23a"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_impact_engine.py": {
+    "mtime": 1796899073.045456,
+    "seen": 1797008516.6298735,
+    "ast_hash": "a0e94c043e438ca699fa2ab68df96ea8",
+    "semantic_hash": "a0e94c043e438ca699fa2ab68df96ea8"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_manifest.py": {
+    "mtime": 1796667233.8054578,
+    "seen": 1797008516.6298752,
+    "ast_hash": "62826334347eb005f5859fa2de337e59",
+    "semantic_hash": "62826334347eb005f5859fa2de337e59"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_oracle.py": {
+    "mtime": 1796667321.4676034,
+    "seen": 1797008516.629877,
+    "ast_hash": "722dee5463ea4398e17448c348af0248",
+    "semantic_hash": "722dee5463ea4398e17448c348af0248"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_projection.py": {
+    "mtime": 1796667233.8269083,
+    "seen": 1797008516.6298785,
+    "ast_hash": "1dc51e915b48cb502b84e72a2f55cc48",
+    "semantic_hash": "1dc51e915b48cb502b84e72a2f55cc48"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_reader.py": {
+    "mtime": 1796667106.9963531,
+    "seen": 1797008516.6298804,
+    "ast_hash": "3de2348351423d842eced718b6408a96",
+    "semantic_hash": "3de2348351423d842eced718b6408a96"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/backend/tests/unit/test_validation.py": {
+    "mtime": 1796667107.6067543,
+    "seen": 1797008516.629882,
+    "ast_hash": "60da6d7f2c11a1e83ca6932a8f422392",
+    "semantic_hash": "60da6d7f2c11a1e83ca6932a8f422392"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/defects/DEF-01/RTM-CF3018@A.yaml": {
+    "mtime": 1796666684.501904,
+    "seen": 1797008516.6298838,
+    "ast_hash": "55a4883bd459d515c73e00aca4f55821",
+    "semantic_hash": "55a4883bd459d515c73e00aca4f55821"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/defects/DEF-01/defect.yaml": {
+    "mtime": 1796666684.5059621,
+    "seen": 1797008516.6298854,
+    "ast_hash": "755de6f09b57fd56b650b9e8f4e2070c",
+    "semantic_hash": "755de6f09b57fd56b650b9e8f4e2070c"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/defects/DEF-02/LCM-CF3018@A.yaml": {
+    "mtime": 1796666684.5183842,
+    "seen": 1797008516.6298869,
+    "ast_hash": "71d0d9bd9e215bca85d3ce47c56f20b6",
+    "semantic_hash": "71d0d9bd9e215bca85d3ce47c56f20b6"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/defects/DEF-02/defect.yaml": {
+    "mtime": 1796666684.5244334,
+    "seen": 1797008516.6298888,
+    "ast_hash": "5f43b395df1c0ad399ba91eb36220c84",
+    "semantic_hash": "5f43b395df1c0ad399ba91eb36220c84"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/defects/DEF-03/REF-LABELOPS@A.yaml": {
+    "mtime": 1796666684.5372984,
+    "seen": 1797008516.6298904,
+    "ast_hash": "799a99787a4654a7cf79eef7d8c37195",
+    "semantic_hash": "799a99787a4654a7cf79eef7d8c37195"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/defects/DEF-03/defect.yaml": {
+    "mtime": 1796666684.5404682,
+    "seen": 1797008516.6298923,
+    "ast_hash": "a565f795c4c8ac070409817dfd5e711b",
+    "semantic_hash": "a565f795c4c8ac070409817dfd5e711b"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/defects/DEF-04/LCM-CF3018@A.yaml": {
+    "mtime": 1796666684.554448,
+    "seen": 1797008516.6298943,
+    "ast_hash": "c04151ab1419eb804bf29a217c7b8231",
+    "semantic_hash": "c04151ab1419eb804bf29a217c7b8231"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/defects/DEF-04/defect.yaml": {
+    "mtime": 1796666684.5615146,
+    "seen": 1797008516.629896,
+    "ast_hash": "c9f2777924a859031b34ab0cccc20ba2",
+    "semantic_hash": "c9f2777924a859031b34ab0cccc20ba2"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/fixtures/impact/mutations.yaml": {
+    "mtime": 1796833296.1199048,
+    "seen": 1797008516.6298974,
+    "ast_hash": "93b4ecfcd6360f9ef8adfcad66f5fca4",
+    "semantic_hash": "93b4ecfcd6360f9ef8adfcad66f5fca4"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/manifests/MAN-ce8cb2aedaa7c8fa.json": {
+    "mtime": 1796666980.66584,
+    "seen": 1797008516.6298993,
+    "ast_hash": "6c8e9db7bb03d8a308f937996ea88715",
+    "semantic_hash": "6c8e9db7bb03d8a308f937996ea88715"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/oracle/eco-1042-candidates.json": {
+    "mtime": 1796667028.9206963,
+    "seen": 1797008516.6299007,
+    "ast_hash": "8cd5e37bccfaa058216eddf704b5f091",
+    "semantic_hash": "8cd5e37bccfaa058216eddf704b5f091"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/oracle/eco-1042-impact.json": {
+    "mtime": 1796833289.7464721,
+    "seen": 1797008516.629903,
+    "ast_hash": "ddce0752e81bb9b9680996d0466286ca",
+    "semantic_hash": "ddce0752e81bb9b9680996d0466286ca"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/source-docs/ECO-1042@A.yaml": {
+    "mtime": 1796666529.9178545,
+    "seen": 1797008516.629905,
+    "ast_hash": "6eef2f486e273ac5161b7f4d7f81babb",
+    "semantic_hash": "6eef2f486e273ac5161b7f4d7f81babb"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/source-docs/LCM-CF3018@A.yaml": {
+    "mtime": 1796666628.8753529,
+    "seen": 1797008516.6299067,
+    "ast_hash": "38ca822a2f9d051b63e935625ca3185b",
+    "semantic_hash": "38ca822a2f9d051b63e935625ca3185b"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/source-docs/LCS-CF3018@B.yaml": {
+    "mtime": 1796666530.6818013,
+    "seen": 1797008516.6299086,
+    "ast_hash": "107f798c2ec4bb2a52c3af3535e15499",
+    "semantic_hash": "107f798c2ec4bb2a52c3af3535e15499"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/source-docs/PS-CF3018@B.yaml": {
+    "mtime": 1796666529.1376624,
+    "seen": 1797008516.6299102,
+    "ast_hash": "e0be5160b82fa057064fbe8da7967df9",
+    "semantic_hash": "e0be5160b82fa057064fbe8da7967df9"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/source-docs/REF-LABELOPS@A.yaml": {
+    "mtime": 1796666629.5846426,
+    "seen": 1797008516.6299121,
+    "ast_hash": "84ad406fb1e8a9624283ed94a9cc2c69",
+    "semantic_hash": "84ad406fb1e8a9624283ed94a9cc2c69"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/source-docs/RTM-CF3018@A.yaml": {
+    "mtime": 1796666628.2340913,
+    "seen": 1797008516.6299136,
+    "ast_hash": "07b0a555214aefaf239f52d9278658bb",
+    "semantic_hash": "07b0a555214aefaf239f52d9278658bb"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docker-compose.yml": {
+    "mtime": 1796833168.4035962,
+    "seen": 1797008516.6299155,
+    "ast_hash": "a2b8d4aaf891e37335e56c28ce6d5681",
+    "semantic_hash": "a2b8d4aaf891e37335e56c28ce6d5681"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/eslint.config.js": {
+    "mtime": 1797005973.8412113,
+    "seen": 1797008516.629917,
+    "ast_hash": "caa8f4c18455fbfd0e2476b7dd8de775",
+    "semantic_hash": "caa8f4c18455fbfd0e2476b7dd8de775"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/package.json": {
+    "mtime": 1797006081.4240484,
+    "seen": 1797008516.6299202,
+    "ast_hash": "a66ec706dec79c2698cb98fbedcf1c18",
+    "semantic_hash": "a66ec706dec79c2698cb98fbedcf1c18"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/App.tsx": {
+    "mtime": 1797006110.8482497,
+    "seen": 1797008516.6299222,
+    "ast_hash": "bcfe6aba862e101050703b2ac81c5441",
+    "semantic_hash": "bcfe6aba862e101050703b2ac81c5441"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/AppShell.test.tsx": {
+    "mtime": 1797006141.1410613,
+    "seen": 1797008516.629924,
+    "ast_hash": "96aa7cea5829f441e83d03edc1216629",
+    "semantic_hash": "96aa7cea5829f441e83d03edc1216629"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/layout/AppShell.tsx": {
+    "mtime": 1797006081.4587016,
+    "seen": 1797008516.6299257,
+    "ast_hash": "1dacac5bbd033857c430dc43d9954e7f",
+    "semantic_hash": "1dacac5bbd033857c430dc43d9954e7f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/layout/RouteErrorBoundary.tsx": {
+    "mtime": 1797006362.671141,
+    "seen": 1797008516.6299274,
+    "ast_hash": "af3d553a67f51184354643474888f5a2",
+    "semantic_hash": "af3d553a67f51184354643474888f5a2"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/layout/SyntheticBanner.tsx": {
+    "mtime": 1797006064.70647,
+    "seen": 1797008516.6299293,
+    "ast_hash": "b60293d8be39831d249877f9e5f71f95",
+    "semantic_hash": "b60293d8be39831d249877f9e5f71f95"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/providers/ActorProvider.tsx": {
+    "mtime": 1797006064.6431062,
+    "seen": 1797008516.6299307,
+    "ast_hash": "9e5fdda3a632ff9ffa7e109e9b271905",
+    "semantic_hash": "9e5fdda3a632ff9ffa7e109e9b271905"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/providers/QueryProvider.tsx": {
+    "mtime": 1797006064.594555,
+    "seen": 1797008516.6299326,
+    "ast_hash": "11a049d470b6e33531c7cde8360a4dcb",
+    "semantic_hash": "11a049d470b6e33531c7cde8360a4dcb"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/router/paths.ts": {
+    "mtime": 1797006081.557855,
+    "seen": 1797008516.6299343,
+    "ast_hash": "6ffd75ed4e6a1e87ccd711722b9600f5",
+    "semantic_hash": "6ffd75ed4e6a1e87ccd711722b9600f5"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/app/router/routes.tsx": {
+    "mtime": 1797006110.780759,
+    "seen": 1797008516.6299362,
+    "ast_hash": "55252f94af7244746a18e43865d5f06f",
+    "semantic_hash": "55252f94af7244746a18e43865d5f06f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/index.css": {
+    "mtime": 1797005958.9848354,
+    "seen": 1797008516.6299381,
+    "ast_hash": "19a252fe08c1856d5c4e015d995eed4c",
+    "semantic_hash": "19a252fe08c1856d5c4e015d995eed4c"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/main.tsx": {
+    "mtime": 1797006110.9211261,
+    "seen": 1797008516.6299398,
+    "ast_hash": "958d352724a38e9a3d48f3add646f546",
+    "semantic_hash": "958d352724a38e9a3d48f3add646f546"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/artwork-verification/index.ts": {
+    "mtime": 1797006102.854145,
+    "seen": 1797008516.6299417,
+    "ast_hash": "45704263dd72d63ceff07ee4ee0cbc65",
+    "semantic_hash": "45704263dd72d63ceff07ee4ee0cbc65"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/artwork-verification/pages/ArtworkPlaceholderPage.tsx": {
+    "mtime": 1797006102.7830691,
+    "seen": 1797008516.6299436,
+    "ast_hash": "3b9e444ad11e639e203d3a48fa9e7d17",
+    "semantic_hash": "3b9e444ad11e639e203d3a48fa9e7d17"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/authoring/index.ts": {
+    "mtime": 1797006102.362786,
+    "seen": 1797008516.629945,
+    "ast_hash": "c76e4daef08faa203b5f5cc4bb0dbf82",
+    "semantic_hash": "c76e4daef08faa203b5f5cc4bb0dbf82"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/authoring/pages/AuthoringPlaceholderPage.tsx": {
+    "mtime": 1797006102.2930033,
+    "seen": 1797008516.629947,
+    "ast_hash": "db34a02075a89613506f0562540ccdcd",
+    "semantic_hash": "db34a02075a89613506f0562540ccdcd"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/compliance/index.ts": {
+    "mtime": 1797006102.5347755,
+    "seen": 1797008516.6299486,
+    "ast_hash": "a99dd35d9dbd728a60153258ae438a9f",
+    "semantic_hash": "a99dd35d9dbd728a60153258ae438a9f"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/compliance/pages/CompliancePlaceholderPage.tsx": {
+    "mtime": 1797006102.4504929,
+    "seen": 1797008516.6299505,
+    "ast_hash": "04b2a3cc3c5d92e31c48bfc7637c5c38",
+    "semantic_hash": "04b2a3cc3c5d92e31c48bfc7637c5c38"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/impact-engine/index.ts": {
+    "mtime": 1797006081.7342925,
+    "seen": 1797008516.6299522,
+    "ast_hash": "80545e71356b791fe0d9505f94e76ae5",
+    "semantic_hash": "80545e71356b791fe0d9505f94e76ae5"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/impact-engine/pages/ImpactEnginePlaceholderPage.tsx": {
+    "mtime": 1797006081.6599915,
+    "seen": 1797008516.629954,
+    "ast_hash": "6ac55c2797eca1a42f96cde38a0a33d3",
+    "semantic_hash": "6ac55c2797eca1a42f96cde38a0a33d3"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/translation/index.ts": {
+    "mtime": 1797006102.680741,
+    "seen": 1797008516.6299558,
+    "ast_hash": "a45d5a0e52ef2d06376205c1b5b07f2e",
+    "semantic_hash": "a45d5a0e52ef2d06376205c1b5b07f2e"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/translation/pages/TranslationPlaceholderPage.tsx": {
+    "mtime": 1797006102.6005692,
+    "seen": 1797008516.6299577,
+    "ast_hash": "ba9658a4ad0bf6905d6c58af0b6f775e",
+    "semantic_hash": "ba9658a4ad0bf6905d6c58af0b6f775e"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/workflow/index.ts": {
+    "mtime": 1797006102.9888642,
+    "seen": 1797008516.629959,
+    "ast_hash": "23836c87bc8a88f423ae8474e0b3a906",
+    "semantic_hash": "23836c87bc8a88f423ae8474e0b3a906"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/modules/workflow/pages/WorkflowPlaceholderPage.tsx": {
+    "mtime": 1797006102.9371781,
+    "seen": 1797008516.629961,
+    "ast_hash": "427146efff5f419a81c4103e5d142c48",
+    "semantic_hash": "427146efff5f419a81c4103e5d142c48"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/api/errors.ts": {
+    "mtime": 1797006362.731224,
+    "seen": 1797008516.6299627,
+    "ast_hash": "43cfcf50a36d388fcb18e9c249e0be8d",
+    "semantic_hash": "43cfcf50a36d388fcb18e9c249e0be8d"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/api/health.ts": {
+    "mtime": 1797006028.8125021,
+    "seen": 1797008516.6299646,
+    "ast_hash": "cf6854d4bc9d1ec257e33c771335a9a8",
+    "semantic_hash": "cf6854d4bc9d1ec257e33c771335a9a8"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/api/http.test.ts": {
+    "mtime": 1797006639.5763278,
+    "seen": 1797008516.6299663,
+    "ast_hash": "6af763f5fd4ea3f5d27b5afef8792016",
+    "semantic_hash": "6af763f5fd4ea3f5d27b5afef8792016"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/api/http.ts": {
+    "mtime": 1797006028.6642356,
+    "seen": 1797008516.6299682,
+    "ast_hash": "a135d66896ce20fbd0ca3b361c8cbfe4",
+    "semantic_hash": "a135d66896ce20fbd0ca3b361c8cbfe4"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/api/idempotency.test.ts": {
+    "mtime": 1797006140.9511232,
+    "seen": 1797008516.6299698,
+    "ast_hash": "3609090cbc1edf5b65b41761462adba9",
+    "semantic_hash": "3609090cbc1edf5b65b41761462adba9"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/api/idempotency.ts": {
+    "mtime": 1797006028.7101026,
+    "seen": 1797008516.6299717,
+    "ast_hash": "8ec9fb5d6823bf51ecec035a9acd1e23",
+    "semantic_hash": "8ec9fb5d6823bf51ecec035a9acd1e23"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/api/queryKeys.ts": {
+    "mtime": 1797006028.774,
+    "seen": 1797008516.6299734,
+    "ast_hash": "453b61fce08ce6c817eded6619f8d1d6",
+    "semantic_hash": "453b61fce08ce6c817eded6619f8d1d6"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/components/AsyncStatePanel.tsx": {
+    "mtime": 1797006052.3062642,
+    "seen": 1797008516.6299756,
+    "ast_hash": "ae978f429fe38a5c3df9d6a7a4af6945",
+    "semantic_hash": "ae978f429fe38a5c3df9d6a7a4af6945"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/components/ClassificationBadge.tsx": {
+    "mtime": 1797006052.1484878,
+    "seen": 1797008516.6299772,
+    "ast_hash": "79c54e4f7b1a7bf19fab4eb5f7bd2530",
+    "semantic_hash": "79c54e4f7b1a7bf19fab4eb5f7bd2530"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/components/DisclaimerBanner.tsx": {
+    "mtime": 1797006052.1074638,
+    "seen": 1797008516.6299791,
+    "ast_hash": "b92b77d1d0bf65c0786384f022e9e767",
+    "semantic_hash": "b92b77d1d0bf65c0786384f022e9e767"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/components/DomainBadges.test.tsx": {
+    "mtime": 1797006141.0863106,
+    "seen": 1797008516.629981,
+    "ast_hash": "83be45863d59da1991c5bd53f23188ac",
+    "semantic_hash": "83be45863d59da1991c5bd53f23188ac"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/components/ModulePlaceholderCard.tsx": {
+    "mtime": 1797006081.4995048,
+    "seen": 1797008516.6299827,
+    "ast_hash": "c5997207ca0d177ea50377dbb3258915",
+    "semantic_hash": "c5997207ca0d177ea50377dbb3258915"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/components/ReadinessIndicator.tsx": {
+    "mtime": 1797006052.266632,
+    "seen": 1797008516.6299846,
+    "ast_hash": "926d824b06dff3aa8e1a61f04a6ec578",
+    "semantic_hash": "926d824b06dff3aa8e1a61f04a6ec578"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/components/SourceStatusBadge.tsx": {
+    "mtime": 1797006052.234429,
+    "seen": 1797008516.629986,
+    "ast_hash": "8cb65e6d44ef14b4d503b5e7a8a3d96c",
+    "semantic_hash": "8cb65e6d44ef14b4d503b5e7a8a3d96c"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/components/VerificationBadge.tsx": {
+    "mtime": 1797006052.1906605,
+    "seen": 1797008516.629988,
+    "ast_hash": "906b91aa6254779564b37081b151a101",
+    "semantic_hash": "906b91aa6254779564b37081b151a101"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/config/env.test.ts": {
+    "mtime": 1797006140.8935437,
+    "seen": 1797008516.6299894,
+    "ast_hash": "7665249cb9b194bd493e62ac1db824b3",
+    "semantic_hash": "7665249cb9b194bd493e62ac1db824b3"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/config/env.ts": {
+    "mtime": 1797006010.2926674,
+    "seen": 1797008516.6299915,
+    "ast_hash": "e24704cf0da4f037e70a3437b48ced9b",
+    "semantic_hash": "e24704cf0da4f037e70a3437b48ced9b"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/contracts/common.ts": {
+    "mtime": 1797006010.327016,
+    "seen": 1797008516.6299932,
+    "ast_hash": "bda8d39f1a50ebd4eacc7f870884a247",
+    "semantic_hash": "bda8d39f1a50ebd4eacc7f870884a247"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/contracts/governance.ts": {
+    "mtime": 1797006362.7864783,
+    "seen": 1797008516.629995,
+    "ast_hash": "e521da0bde3b3e8beade8cbb1882f604",
+    "semantic_hash": "e521da0bde3b3e8beade8cbb1882f604"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/contracts/impactRun.ts": {
+    "mtime": 1797006374.2713075,
+    "seen": 1797008516.6299965,
+    "ast_hash": "d215eee28232e7796fa54b7a756962ca",
+    "semantic_hash": "d215eee28232e7796fa54b7a756962ca"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/contracts/views.ts": {
+    "mtime": 1797006010.4347036,
+    "seen": 1797008516.6299984,
+    "ast_hash": "d78142620c2fafdcaf583bac76ae0660",
+    "semantic_hash": "d78142620c2fafdcaf583bac76ae0660"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/shared/lib/cn.ts": {
+    "mtime": 1797006010.256533,
+    "seen": 1797008516.63,
+    "ast_hash": "a201fb9f1c5fefe41b771aa8d7f99957",
+    "semantic_hash": "a201fb9f1c5fefe41b771aa8d7f99957"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/test/setup.ts": {
+    "mtime": 1797005959.0569682,
+    "seen": 1797008516.630002,
+    "ast_hash": "522e3714e0d342c9b24b23367d8a85b2",
+    "semantic_hash": "522e3714e0d342c9b24b23367d8a85b2"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/src/vite-env.d.ts": {
+    "mtime": 1797005959.0234122,
+    "seen": 1797008516.630004,
+    "ast_hash": "0352474ba2918efe13895edbc3780d94",
+    "semantic_hash": "0352474ba2918efe13895edbc3780d94"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/tsconfig.app.json": {
+    "mtime": 1797005958.8887947,
+    "seen": 1797008516.6300058,
+    "ast_hash": "d208aa457c04f8ad5f8713dff4a62933",
+    "semantic_hash": "d208aa457c04f8ad5f8713dff4a62933"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/tsconfig.json": {
+    "mtime": 1797005940.5634325,
+    "seen": 1797008516.6300077,
+    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
+    "semantic_hash": "a3d39fa780ebff65444de257f291ce6c"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/tsconfig.node.json": {
+    "mtime": 1797005940.655365,
+    "seen": 1797008516.6300097,
+    "ast_hash": "6553077b2afecbd2273063577611fa49",
+    "semantic_hash": "6553077b2afecbd2273063577611fa49"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/vite.config.ts": {
+    "mtime": 1797005940.7306697,
+    "seen": 1797008516.6300113,
+    "ast_hash": "c793ec87f6690e3a3394ead467d40e60",
+    "semantic_hash": "c793ec87f6690e3a3394ead467d40e60"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/CLAUDE.md": {
+    "mtime": 1796901524.6451359,
+    "seen": 1797008516.6300132,
+    "ast_hash": "94d2db1624f2662a2d6da81d00e231f8",
+    "semantic_hash": "94d2db1624f2662a2d6da81d00e231f8"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/data/synthetic/README.md": {
+    "mtime": 1796667416.5384638,
+    "seen": 1797008516.630015,
+    "ast_hash": "6753bff12c1985e6f2858f2ebf8ee8d4",
+    "semantic_hash": "6753bff12c1985e6f2858f2ebf8ee8d4"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/architecture/01-source-document-consistency-report.md": {
+    "mtime": 1796663199.3270268,
+    "seen": 1797008516.6300168,
+    "ast_hash": "1ac3282684f079c99c227c45e2d57550",
+    "semantic_hash": "1ac3282684f079c99c227c45e2d57550"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/architecture/02-consistency-report-resolution.md": {
+    "mtime": 1796663842.2488945,
+    "seen": 1797008516.6300185,
+    "ast_hash": "e22c7f93caf6b87b7e2f072e9b6feedc",
+    "semantic_hash": "e22c7f93caf6b87b7e2f072e9b6feedc"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/architecture/03-knowledge-graph-design.md": {
+    "mtime": 1796901524.879232,
+    "seen": 1797008516.6300206,
+    "ast_hash": "1e2843874a51b6c42f3092ad411be236",
+    "semantic_hash": "1e2843874a51b6c42f3092ad411be236"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/architecture/03-production-integration-readiness.md": {
+    "mtime": 1796833932.84062,
+    "seen": 1797008516.6300228,
+    "ast_hash": "2ae5eacfa916bdd3c18390922965dfc0",
+    "semantic_hash": "2ae5eacfa916bdd3c18390922965dfc0"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/architecture/04-synthetic-dataset-and-graph-loader.md": {
+    "mtime": 1796667417.1802719,
+    "seen": 1797008516.6300244,
+    "ast_hash": "0ef316f7d04c1ab941fcb87232a44940",
+    "semantic_hash": "0ef316f7d04c1ab941fcb87232a44940"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/decisions/ADR-0001-revision-storage-and-baseline-manifest.md": {
+    "mtime": 1796663778.8974476,
+    "seen": 1797008516.6300263,
+    "ast_hash": "6c7968573a99c970a246c833398dfe55",
+    "semantic_hash": "6c7968573a99c970a246c833398dfe55"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/decisions/ADR-0002-human-decisions-and-eco-lifecycle.md": {
+    "mtime": 1796663779.5911121,
+    "seen": 1797008516.630028,
+    "ast_hash": "550b4da49f505276e615344e276a0082",
+    "semantic_hash": "550b4da49f505276e615344e276a0082"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/decisions/ADR-0003-identity-and-relationship-naming.md": {
+    "mtime": 1796663780.3046093,
+    "seen": 1797008516.63003,
+    "ast_hash": "b7002985ad977953231659b07396be82",
+    "semantic_hash": "b7002985ad977953231659b07396be82"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/decisions/ADR-0004-neo4j-graph-model.md": {
+    "mtime": 1796665522.4071867,
+    "seen": 1797008516.6300316,
+    "ast_hash": "c4ee9038dc41b9089372f397062fcee0",
+    "semantic_hash": "c4ee9038dc41b9089372f397062fcee0"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/decisions/ADR-0005-interim-file-based-manifest.md": {
+    "mtime": 1796833249.195926,
+    "seen": 1797008516.6300335,
+    "ast_hash": "0310fd711db04e26902bafaeb1e5a9e2",
+    "semantic_hash": "0310fd711db04e26902bafaeb1e5a9e2"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/impact-engine/01-classification-rules.md": {
+    "mtime": 1796833139.3264587,
+    "seen": 1797008516.6300352,
+    "ast_hash": "883a3f40723cc139a431b6940b346db2",
+    "semantic_hash": "883a3f40723cc139a431b6940b346db2"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/impact-engine/02-report-contract.md": {
+    "mtime": 1796833139.354055,
+    "seen": 1797008516.630037,
+    "ast_hash": "9fb9441e9ecf75f513b4394407d8d132",
+    "semantic_hash": "9fb9441e9ecf75f513b4394407d8d132"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/impact-engine/README.md": {
+    "mtime": 1796833139.2896633,
+    "seen": 1797008516.6300387,
+    "ast_hash": "47f47c2b9658baa393a331a3c4bb50a5",
+    "semantic_hash": "47f47c2b9658baa393a331a3c4bb50a5"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/source-docs/01-product-specification.md": {
+    "mtime": 1796663572.214543,
+    "seen": 1797008516.6300404,
+    "ast_hash": "9f9763af4a01ed395f46c8d6a2c6ac94",
+    "semantic_hash": "9f9763af4a01ed395f46c8d6a2c6ac94"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/source-docs/02-engineering-change-order.md": {
+    "mtime": 1796663606.454144,
+    "seen": 1797008516.6300423,
+    "ast_hash": "93f9512b1ba59512b362bac790c90a12",
+    "semantic_hash": "93f9512b1ba59512b362bac790c90a12"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/source-docs/03-label-content-specification.md": {
+    "mtime": 1796663645.6336963,
+    "seen": 1797008516.630044,
+    "ast_hash": "28f366d6dfcfee51ed3bed2f5fe9ecd4",
+    "semantic_hash": "28f366d6dfcfee51ed3bed2f5fe9ecd4"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/source-docs/04-regulatory-traceability-matrix.md": {
+    "mtime": 1796663676.5598907,
+    "seen": 1797008516.630046,
+    "ast_hash": "ac91ad59180a0fca0922ea10f0239534",
+    "semantic_hash": "ac91ad59180a0fca0922ea10f0239534"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/source-docs/05-label-configuration-matrix.md": {
+    "mtime": 1796663724.890797,
+    "seen": 1797008516.6300476,
+    "ast_hash": "23d5bcb6cc1cb843c352b30b288f0110",
+    "semantic_hash": "23d5bcb6cc1cb843c352b30b288f0110"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/source-docs/06-reference-data.md": {
+    "mtime": 1796663543.7752142,
+    "seen": 1797008516.6300492,
+    "ast_hash": "4513159e0287ee8ed627c7c5393bd7c0",
+    "semantic_hash": "4513159e0287ee8ed627c7c5393bd7c0"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/docs/source-docs/README.md": {
+    "mtime": 1796667344.752035,
+    "seen": 1797008516.6300514,
+    "ast_hash": "206b493653f444df4483f7311ca4d784",
+    "semantic_hash": "206b493653f444df4483f7311ca4d784"
+  },
+  "/mnt/c/Users/karth/Desktop/labelops/frontend/index.html": {
+    "mtime": 1797005940.510794,
+    "seen": 1797008516.6300533,
+    "ast_hash": "11a9b8ae266b8f640521163ea25ff9c9",
+    "semantic_hash": "11a9b8ae266b8f640521163ea25ff9c9"
+  }
+}

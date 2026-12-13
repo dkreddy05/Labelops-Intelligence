@@ -1,0 +1,57 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-09T16:07:13.959880+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 74
+    },
+    {
+      "date": "2026-12-09T16:30:21.007332+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 98
+    },
+    {
+      "date": "2026-12-09T16:35:54.103766+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 99
+    },
+    {
+      "date": "2026-12-09T17:14:01.796912+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 99
+    },
+    {
+      "timestamp": "2026-12-09T18:47:32.807280+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_files": 101,
+      "uncached_files": 18,
+      "nodes": 949,
+      "edges": 2937
+    },
+    {
+      "date": "2026-12-10T10:55:14.897621+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 102
+    },
+    {
+      "date": "2026-12-10T11:55:30.958794+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 102
+    },
+    {
+      "date": "2026-12-11T17:00:12.630267+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 151
+    }
+  ],
+  "total_input_tokens": 0,
+  "total_output_tokens": 0
+}

@@ -7,5 +7,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# Local tool output
-graphify-out/
+# Local tool output / caches
+graphify-out/cache/
+graphify-out/.graphify_*
+backend/graphify-out/
