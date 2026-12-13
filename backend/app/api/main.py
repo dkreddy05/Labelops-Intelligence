@@ -400,7 +400,6 @@ class _LifecycleCoordinator:
                 self._injected_engine is None
                 or self._injected_driver is None
                 or self._injected_data_root is None
-                or self._injected_database is None
             )
             settings = Settings.from_env() if need_settings else None
 

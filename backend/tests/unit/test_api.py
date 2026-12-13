@@ -3837,3 +3837,35 @@ def test_api_create_app_rejects_contradictory_ownership_flags(
         assert all(x is not None for x in (a1, a2, a3, a4, a5))
     finally:
         eng._inner.dispose()
+
+
+def test_api_injected_deps_do_not_require_env_settings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import app.config as cfg
+
+    for var in ("NEO4J_URI", "NEO4J_USER", "NEO4J_PASSWORD", "NEO4J_DATABASE", "DATABASE_URL"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setattr(cfg, "REPO_ROOT", tmp_path)
+
+    engine = create_db_engine(f"sqlite:///{tmp_path / 'no_env.db'}")
+    try:
+        init_schema(engine)
+        manifest, _ = frozen()
+        docs = baseline()
+        model = project(docs, manifest)
+        drv = _FakeNeo4jDriver(
+            f"{manifest.manifest_id}/0.1.0",
+            graph_checksum(model.nodes, model.rels),
+            model,
+        )
+        app = create_app(db_engine=engine, neo4j_driver=drv, data_root=DATA_ROOT)  # type: ignore[arg-type]
+        with TestClient(app) as client:
+            assert client.get("/health").status_code == 200
+            ready = client.get("/health/ready")
+            assert ready.status_code == 200
+            assert ready.json()["status"] == "ready"
+            assert client.post("/source-docs/validate").status_code == 200
+            assert app.state.lifecycle.get_deps().neo4j_database == "neo4j"
+    finally:
+        engine.dispose()

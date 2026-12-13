@@ -791,6 +791,40 @@ def test_idempotency_claim_fencing_lease_expiry_and_failure_release(tmp_path: Pa
         engine.dispose()
 
 
+def test_acquire_impact_run_idempotency_succeeds_when_insert_rowcount_is_minus_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from sqlalchemy.engine import CursorResult
+
+    orig_rowcount = CursorResult.rowcount
+
+    def _rowcount_minus_one_for_insert(self: CursorResult[object]) -> int:
+        if self.context.isinsert:
+            return -1
+        return int(orig_rowcount.__get__(self, CursorResult))
+
+    monkeypatch.setattr(CursorResult, "rowcount", property(_rowcount_minus_one_for_insert))
+
+    engine = create_db_engine(f"sqlite:///{tmp_path / 'idem_returning.db'}")
+    try:
+        init_schema(engine)
+        audit = PostgresAuditStore(engine)
+        claim, replay = audit.acquire_impact_run_idempotency(
+            scope="POST:/impact-runs",
+            idempotency_key="returning-key-1",
+            request_hash="c" * 64,
+        )
+        assert claim is not None and replay is None
+        with pytest.raises(IdempotencyInProgressError):
+            audit.acquire_impact_run_idempotency(
+                scope="POST:/impact-runs",
+                idempotency_key="returning-key-1",
+                request_hash="c" * 64,
+            )
+    finally:
+        engine.dispose()
+
+
 def test_build_reconciliation_invariants_active_protection_and_verified_evidence(db_engine: Engine) -> None:
     from datetime import UTC, datetime, timedelta
 

@@ -847,17 +847,19 @@ class PostgresAuditStore:
                     pg_insert(ImpactRunIdempotencyRow)
                     .values(**values)
                     .on_conflict_do_nothing(index_elements=["scope", "idempotency_key"])
+                    .returning(ImpactRunIdempotencyRow.claim_token)
                 )
             elif self._engine.dialect.name == "sqlite":
                 stmt = (
                     sqlite_insert(ImpactRunIdempotencyRow)
                     .values(**values)
                     .on_conflict_do_nothing(index_elements=["scope", "idempotency_key"])
+                    .returning(ImpactRunIdempotencyRow.claim_token)
                 )
 
             if stmt is not None:
-                res = session.execute(stmt)
-                if getattr(res, "rowcount", 0) == 1:
+                inserted_token = session.execute(stmt).scalar_one_or_none()
+                if inserted_token == new_token:
                     session.commit()
                     return (
                         ImpactRunIdempotencyClaim(
