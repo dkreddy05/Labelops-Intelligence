@@ -1,0 +1,166 @@
+# SYNTHETIC — NOT REAL DATA.
+# Illustrative prototype for LabelOps Intelligence (docs/source-docs/03-label-content-specification.md §5).
+# Label text and symbols are synthetic placeholders, not references to any real
+# symbol standard. Releasing this document does not verify the links inside it.
+doc_id: LCS-CF3018
+doc_type: LABEL_CONTENT_SPEC
+title: CardioFlow Coronary Stent — Label Content Specification
+revision: B
+status: RELEASED
+effective_date: 2026-06-15
+supersedes: LCS-CF3018@A
+product_ref: CF-3018
+owner_role: LABELING_LEAD
+synthetic: true
+synthetic_notice: "SYNTHETIC — NOT REAL DATA"
+approvals:
+  - approval_id: APR-SYN-0001
+    role: LABELING_LEAD
+    approver_id: USR-SYN-03
+    date: 2026-06-12
+  - approval_id: APR-SYN-0002
+    role: REGULATORY_AFFAIRS_LEAD
+    approver_id: USR-SYN-04
+    date: 2026-06-13
+change_history:
+  - revision: A
+    date: 2026-02-01
+    summary: Initial release
+  - revision: B
+    date: 2026-06-15
+    summary: Aligned with PS-CF3018 revision B (storage statement)
+
+product_spec: PS-CF3018@B
+
+label_elements:
+  - element_id: LE-010
+    name: Sterilization symbol
+    element_type: SYMBOL
+    translatable: false
+    derived_from:
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-STERIL-METHOD
+        derivation_type: CONDITIONAL
+        value_map:
+          EO: SYM-SYN-STERILE-EO
+          RADIATION: SYM-SYN-STERILE-R
+        verification:
+          status: VERIFIED
+          origin: HUMAN
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
+
+  - element_id: LE-011
+    name: Sterilization statement
+    element_type: TEXT
+    translatable: true
+    derived_from:
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-STERIL-METHOD
+        derivation_type: CONDITIONAL
+        value_map:
+          EO: "Sterilized using ethylene oxide."
+          RADIATION: "Sterilized using irradiation."
+        verification:
+          status: VERIFIED
+          origin: HUMAN
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
+
+  - element_id: LE-012
+    name: Single-use statement
+    element_type: TEXT
+    translatable: true
+    derived_from:
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-SINGLE-USE
+        derivation_type: CONDITIONAL
+        value_map:
+          true: "For single use only."
+          false: OMIT
+        verification:
+          status: VERIFIED
+          origin: HUMAN
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
+
+  - element_id: LE-013
+    name: Expiry date
+    element_type: DATA_FIELD
+    data_source: "Manufacture date (lot record, outside the source documents) + PARAM-SHELF-LIFE months"
+    translatable: false
+    derived_from:
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-SHELF-LIFE
+        derivation_type: DIRECT_VALUE
+        verification:
+          status: VERIFIED
+          origin: HUMAN
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
+
+  - element_id: LE-014
+    name: Storage statement
+    element_type: TEXT
+    master_text: "{PARAM-STORAGE-COND}."
+    translatable: true
+    derived_from:
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-STORAGE-COND
+        derivation_type: DIRECT_VALUE
+        verification:
+          status: VERIFIED
+          origin: HUMAN
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
+      - link_id: DF-02
+        parameter: PS-CF3018@B#PARAM-STERIL-METHOD
+        derivation_type: INDIRECT
+        verification:
+          status: UNVERIFIED
+          origin: AI_SUGGESTED
+          suggested_by: "AI-ASSIST-SYN 0.0 (synthetic placeholder)"
+          suggested_on: 2026-06-08
+
+  - element_id: LE-015
+    name: Do not resterilize statement
+    element_type: TEXT
+    translatable: true
+    derived_from:
+      - link_id: DF-01
+        parameter: PS-CF3018@B#PARAM-SINGLE-USE
+        derivation_type: CONDITIONAL
+        value_map:
+          true: "Do not resterilize."
+          false: OMIT
+        verification:
+          status: VERIFIED
+          origin: HUMAN
+          reviewer_role: LABELING_SPECIALIST
+          reviewer_id: USR-SYN-05
+          reviewed_on: 2026-06-10
+      - link_id: DF-02
+        parameter: PS-CF3018@B#PARAM-STERIL-METHOD
+        derivation_type: INDIRECT
+        verification:
+          status: REJECTED
+          origin: AI_SUGGESTED
+          suggested_by: "AI-ASSIST-SYN 0.0 (synthetic placeholder)"
+          suggested_on: 2026-06-08
+          reviewer_role: REGULATORY_AFFAIRS_SPECIALIST
+          reviewer_id: USR-SYN-06
+          reviewed_on: 2026-06-11
+          rationale: "Statement follows from single use, not from the method."
+
+non_label_parameters:
+  - parameter: PS-CF3018@B#PARAM-STENT-MATERIAL
+    assessment:
+      rationale: "Not shown on labels in this synthetic demo"
+      assessed_by_role: LABELING_SPECIALIST
+      assessed_by_id: USR-SYN-05
+      assessed_on: 2026-06-10

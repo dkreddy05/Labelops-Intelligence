@@ -1,0 +1,95 @@
+# ============================================================================
+# TEST FIXTURE — INTENTIONAL DEFECT DEF-03. NOT A REAL SOURCE RECORD.
+# Copy of the baseline REF-LABELOPS@A.yaml with one deliberate change: regulatory source SRC-SYN-001 defined twice
+# Used only by automated tests. Never place next to the released baseline files.
+# ============================================================================
+# SYNTHETIC — NOT REAL DATA.
+# Illustrative prototype for LabelOps Intelligence (docs/source-docs/06-reference-data.md §4).
+# Symbols, regulatory sources and users are synthetic placeholders. Symbol IDs do
+# not refer to any real symbol standard; sources do not refer to any real
+# regulation or standard; users represent no real person.
+doc_id: REF-LABELOPS
+doc_type: REFERENCE_DATA
+title: LabelOps Reference Data
+revision: A
+status: RELEASED
+effective_date: 2026-05-15
+owner_role: QUALITY
+synthetic: true
+synthetic_notice: "SYNTHETIC — NOT REAL DATA"
+approvals:
+  - approval_id: APR-SYN-0001
+    role: QUALITY
+    approver_id: USR-SYN-02
+    date: 2026-05-12
+  - approval_id: APR-SYN-0002
+    role: REGULATORY_AFFAIRS_LEAD
+    approver_id: USR-SYN-04
+    date: 2026-05-13
+change_history:
+  - revision: A
+    date: 2026-05-15
+    summary: Initial release
+
+markets:
+  - market_id: MKT-EU
+    name: European Union
+  - market_id: MKT-US
+    name: United States
+
+languages:
+  - language_id: LANG-en
+    name: English
+  - language_id: LANG-de
+    name: German
+  - language_id: LANG-fr
+    name: French
+
+packaging:
+  - packaging_id: PKG-POUCH
+    name: Pouch
+    description: Inner package holding the device
+  - packaging_id: PKG-CARTON
+    name: Unit carton
+    description: Outer carton holding the pouch and the IFU
+
+symbols:
+  - symbol_id: SYM-SYN-STERILE-EO
+    description: "Synthetic placeholder: sterilized with ethylene oxide"
+    synthetic: true
+    confirmation_status: TO_BE_CONFIRMED_BY_REGULATORY_AFFAIRS
+  - symbol_id: SYM-SYN-STERILE-R
+    description: "Synthetic placeholder: sterilized by irradiation"
+    synthetic: true
+    confirmation_status: TO_BE_CONFIRMED_BY_REGULATORY_AFFAIRS
+
+regulatory_sources:
+  - source_id: SRC-SYN-001
+    title: Synthetic labeling requirements catalogue (placeholder)
+    source_status: SYNTHETIC_PLACEHOLDER
+    synthetic: true
+  - source_id: SRC-SYN-001
+    title: Synthetic labeling requirements catalogue (duplicate entry)
+    source_status: SYNTHETIC_PLACEHOLDER
+    synthetic: true
+
+roles:
+  - {role_id: ENGINEERING_LEAD, name: Engineering Lead, human_only: true}
+  - {role_id: QUALITY, name: Quality, human_only: true}
+  - {role_id: LABELING_LEAD, name: Labeling Lead, human_only: true}
+  - {role_id: LABELING_SPECIALIST, name: Labeling Specialist, human_only: true}
+  - {role_id: REGULATORY_AFFAIRS_LEAD, name: Regulatory Affairs Lead, human_only: true}
+  - {role_id: REGULATORY_AFFAIRS_SPECIALIST, name: Regulatory Affairs Specialist, human_only: true}
+  - {role_id: MANUFACTURING_ENGINEER, name: Manufacturing Engineer, human_only: true}
+  - {role_id: CCB_CHAIR, name: Change Control Board Chair, human_only: true}
+  - {role_id: CCB_MEMBER, name: Change Control Board Member, human_only: true}
+
+users:
+  - {user_id: USR-SYN-01, display_name: Synthetic Person 01, roles: [ENGINEERING_LEAD, CCB_MEMBER], synthetic: true}
+  - {user_id: USR-SYN-02, display_name: Synthetic Person 02, roles: [QUALITY, CCB_MEMBER], synthetic: true}
+  - {user_id: USR-SYN-03, display_name: Synthetic Person 03, roles: [LABELING_LEAD, CCB_MEMBER], synthetic: true}
+  - {user_id: USR-SYN-04, display_name: Synthetic Person 04, roles: [REGULATORY_AFFAIRS_LEAD, CCB_MEMBER], synthetic: true}
+  - {user_id: USR-SYN-05, display_name: Synthetic Person 05, roles: [LABELING_SPECIALIST], synthetic: true}
+  - {user_id: USR-SYN-06, display_name: Synthetic Person 06, roles: [REGULATORY_AFFAIRS_SPECIALIST], synthetic: true}
+  - {user_id: USR-SYN-07, display_name: Synthetic Person 07, roles: [MANUFACTURING_ENGINEER], synthetic: true}
+  - {user_id: USR-SYN-08, display_name: Synthetic Person 08, roles: [CCB_CHAIR], synthetic: true}

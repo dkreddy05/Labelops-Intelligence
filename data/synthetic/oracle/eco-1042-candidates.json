@@ -1,0 +1,66 @@
+{
+  "_notice": "SYNTHETIC — NOT REAL DATA. Expected candidate dependencies of ECO-1042 on the baseline build, derived from docs/source-docs/05-label-configuration-matrix.md §6.3–6.4. These are traversal results, not impact classifications: MUST_CHANGE / REVIEW_REQUIRED / UNMAPPED_GAP are assigned later by the Impact Engine (O-4) and authorized by humans.",
+  "eco": "ECO-1042",
+  "status_basis": "DOCUMENT",
+  "change_lines": [
+    {
+      "change_line": "ECO-1042/CHG-01",
+      "parameter": "CF3018:PARAM-STERIL-METHOD",
+      "old_value": "EO",
+      "new_value": "RADIATION",
+      "resolved_variant_keys": ["CF3018:VAR-CF3018-3.0x18"],
+      "evidence_ref": "ECO-1042@A#CHG-01"
+    }
+  ],
+  "candidates": {
+    "CF3018:LE-010/DF-01": {
+      "element": "CF3018:LE-010",
+      "status_at_release": "VERIFIED",
+      "derivation_type": "CONDITIONAL",
+      "proposed_content": "SYM-SYN-STERILE-R",
+      "label_revisions": ["CF3018:LBL-CARTON-001/REV-C", "CF3018:LBL-CARTON-002/REV-B", "CF3018:LBL-POUCH-001/REV-B"],
+      "configurations": ["CF3018:CFG-001", "CF3018:CFG-002", "CF3018:CFG-003", "CF3018:CFG-004", "CF3018:CFG-005"],
+      "markets": ["REF:MKT-EU", "REF:MKT-US"],
+      "languages": ["REF:LANG-de", "REF:LANG-en"],
+      "packaging": ["REF:PKG-CARTON", "REF:PKG-POUCH"],
+      "trace_rows": ["CF3018:ROW-001", "CF3018:ROW-003"],
+      "requirements": ["CF3018:REQ-SYN-001"]
+    },
+    "CF3018:LE-011/DF-01": {
+      "element": "CF3018:LE-011",
+      "status_at_release": "VERIFIED",
+      "derivation_type": "CONDITIONAL",
+      "proposed_content": "Sterilized using irradiation.",
+      "label_revisions": ["CF3018:LBL-CARTON-001/REV-C", "CF3018:LBL-CARTON-002/REV-B", "CF3018:LBL-IFU-001/REV-D", "CF3018:LBL-IFU-002/REV-A", "CF3018:LBL-IFU-003/REV-B"],
+      "configurations": ["CF3018:CFG-001", "CF3018:CFG-002", "CF3018:CFG-003", "CF3018:CFG-006", "CF3018:CFG-007", "CF3018:CFG-008", "CF3018:CFG-009"],
+      "markets": ["REF:MKT-EU", "REF:MKT-US"],
+      "languages": ["REF:LANG-de", "REF:LANG-en", "REF:LANG-fr"],
+      "packaging": ["REF:PKG-CARTON"],
+      "trace_rows": ["CF3018:ROW-002", "CF3018:ROW-004"],
+      "requirements": ["CF3018:REQ-SYN-001"]
+    },
+    "CF3018:LE-014/DF-02": {
+      "element": "CF3018:LE-014",
+      "status_at_release": "UNVERIFIED",
+      "derivation_type": "INDIRECT",
+      "proposed_content": null,
+      "label_revisions": ["CF3018:LBL-CARTON-001/REV-C", "CF3018:LBL-CARTON-002/REV-B", "CF3018:LBL-IFU-001/REV-D", "CF3018:LBL-IFU-002/REV-A", "CF3018:LBL-IFU-003/REV-B"],
+      "configurations": ["CF3018:CFG-001", "CF3018:CFG-002", "CF3018:CFG-003", "CF3018:CFG-006", "CF3018:CFG-007", "CF3018:CFG-008", "CF3018:CFG-009"],
+      "markets": ["REF:MKT-EU", "REF:MKT-US"],
+      "languages": ["REF:LANG-de", "REF:LANG-en", "REF:LANG-fr"],
+      "packaging": ["REF:PKG-CARTON"],
+      "trace_rows": ["CF3018:ROW-011", "CF3018:ROW-012"],
+      "requirements": ["CF3018:REQ-SYN-004"]
+    }
+  },
+  "excluded_links": [
+    {
+      "link_key": "CF3018:LE-015/DF-02",
+      "evidence_ref": "LCS-CF3018@B#LE-015/DF-02",
+      "status_at_release": "REJECTED"
+    }
+  ],
+  "not_candidates": ["CF3018:LE-012", "CF3018:LE-013"],
+  "never_traversed_revisions": ["CF3018:LBL-CARTON-001/REV-B"],
+  "gaps_in_scope": ["GAP:V-13:LCM-CF3018@A#CFG-008"]
+}

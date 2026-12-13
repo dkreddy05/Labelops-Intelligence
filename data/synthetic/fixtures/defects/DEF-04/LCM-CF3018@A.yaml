@@ -1,0 +1,139 @@
+# ============================================================================
+# TEST FIXTURE — INTENTIONAL DEFECT DEF-04. NOT A REAL SOURCE RECORD.
+# Copy of the baseline LCM-CF3018@A.yaml with one deliberate change: configuration CFG-010 has no packaging
+# Used only by automated tests. Never place next to the released baseline files.
+# ============================================================================
+# SYNTHETIC — NOT REAL DATA.
+# Illustrative prototype for LabelOps Intelligence (docs/source-docs/05-label-configuration-matrix.md §5).
+# Labels, label revisions, artwork references and configurations are invented.
+doc_id: LCM-CF3018
+doc_type: LABEL_CONFIG_MATRIX
+title: CardioFlow Coronary Stent — Label Configuration Matrix
+revision: A
+status: RELEASED
+effective_date: 2026-07-15
+product_ref: CF-3018
+owner_role: LABELING_LEAD
+synthetic: true
+synthetic_notice: "SYNTHETIC — NOT REAL DATA"
+approvals:
+  - approval_id: APR-SYN-0001
+    role: LABELING_LEAD
+    approver_id: USR-SYN-03
+    date: 2026-07-12
+  - approval_id: APR-SYN-0002
+    role: QUALITY
+    approver_id: USR-SYN-02
+    date: 2026-07-13
+change_history:
+  - revision: A
+    date: 2026-07-15
+    summary: Initial release
+
+sources:
+  product_spec: PS-CF3018@B
+  label_content: LCS-CF3018@B
+  traceability: RTM-CF3018@A
+  reference_data: REF-LABELOPS@A
+
+labels:
+  - label_id: LBL-CARTON-001
+    name: Unit carton label, EU
+    document_kind: LABEL
+    status: ACTIVE
+  - label_id: LBL-CARTON-002
+    name: Unit carton label, US
+    document_kind: LABEL
+    status: ACTIVE
+  - label_id: LBL-POUCH-001
+    name: Pouch label
+    document_kind: LABEL
+    status: ACTIVE
+  - label_id: LBL-IFU-001
+    name: IFU, English and German
+    document_kind: IFU
+    status: ACTIVE
+  - label_id: LBL-IFU-002
+    name: IFU, French
+    document_kind: IFU
+    status: ACTIVE
+  - label_id: LBL-IFU-003
+    name: IFU, US English
+    document_kind: IFU
+    status: ACTIVE
+
+label_revisions:
+  # History is kept: REV-B is superseded by REV-C (layout correction) and is never traversed for impact.
+  - label_id: LBL-CARTON-001
+    revision_id: REV-B
+    status: SUPERSEDED
+    artwork_id: ART-SYN-0101
+    artwork_revision: B
+    renders_content_of: LCS-CF3018@B
+    effective_date: 2026-06-20
+    elements: [LCS-CF3018@B#LE-010, LCS-CF3018@B#LE-011, LCS-CF3018@B#LE-012,
+               LCS-CF3018@B#LE-013, LCS-CF3018@B#LE-014, LCS-CF3018@B#LE-015]
+  - label_id: LBL-CARTON-001
+    revision_id: REV-C
+    status: CURRENT
+    supersedes: REV-B
+    artwork_id: ART-SYN-0101
+    artwork_revision: C
+    renders_content_of: LCS-CF3018@B
+    effective_date: 2026-07-15
+    elements: [LCS-CF3018@B#LE-010, LCS-CF3018@B#LE-011, LCS-CF3018@B#LE-012,
+               LCS-CF3018@B#LE-013, LCS-CF3018@B#LE-014, LCS-CF3018@B#LE-015]
+  - label_id: LBL-CARTON-002
+    revision_id: REV-B
+    status: CURRENT
+    artwork_id: ART-SYN-0102
+    artwork_revision: B
+    renders_content_of: LCS-CF3018@B
+    effective_date: 2026-07-15
+    elements: [LCS-CF3018@B#LE-010, LCS-CF3018@B#LE-011, LCS-CF3018@B#LE-012,
+               LCS-CF3018@B#LE-013, LCS-CF3018@B#LE-014, LCS-CF3018@B#LE-015]
+  - label_id: LBL-POUCH-001
+    revision_id: REV-B
+    status: CURRENT
+    artwork_id: ART-SYN-0201
+    artwork_revision: B
+    renders_content_of: LCS-CF3018@B
+    effective_date: 2026-07-15
+    elements: [LCS-CF3018@B#LE-010, LCS-CF3018@B#LE-012, LCS-CF3018@B#LE-013]
+  - label_id: LBL-IFU-001
+    revision_id: REV-D
+    status: CURRENT
+    artwork_id: ART-SYN-0301
+    artwork_revision: D
+    renders_content_of: LCS-CF3018@B
+    effective_date: 2026-07-15
+    elements: [LCS-CF3018@B#LE-011, LCS-CF3018@B#LE-012, LCS-CF3018@B#LE-014, LCS-CF3018@B#LE-015]
+  - label_id: LBL-IFU-002
+    revision_id: REV-A
+    status: CURRENT
+    artwork_id: ART-SYN-0302
+    artwork_revision: A
+    renders_content_of: LCS-CF3018@B
+    effective_date: 2026-07-15
+    elements: [LCS-CF3018@B#LE-011, LCS-CF3018@B#LE-012, LCS-CF3018@B#LE-014, LCS-CF3018@B#LE-015]
+  - label_id: LBL-IFU-003
+    revision_id: REV-B
+    status: CURRENT
+    artwork_id: ART-SYN-0303
+    artwork_revision: B
+    renders_content_of: LCS-CF3018@B
+    effective_date: 2026-07-15
+    elements: [LCS-CF3018@B#LE-011, LCS-CF3018@B#LE-012, LCS-CF3018@B#LE-014, LCS-CF3018@B#LE-015]
+
+configurations:
+  - {config_id: CFG-001, variant: VAR-CF3018-3.0x18, market: MKT-EU, language: LANG-en, packaging: PKG-CARTON, label_revision: LBL-CARTON-001/REV-C, status: ACTIVE}
+  - {config_id: CFG-002, variant: VAR-CF3018-3.0x18, market: MKT-EU, language: LANG-de, packaging: PKG-CARTON, label_revision: LBL-CARTON-001/REV-C, status: ACTIVE}
+  - {config_id: CFG-003, variant: VAR-CF3018-3.0x18, market: MKT-US, language: LANG-en, packaging: PKG-CARTON, label_revision: LBL-CARTON-002/REV-B, status: ACTIVE}
+  - {config_id: CFG-004, variant: VAR-CF3018-3.0x18, market: MKT-EU, language: LANG-en, packaging: PKG-POUCH,  label_revision: LBL-POUCH-001/REV-B,  status: ACTIVE}
+  - {config_id: CFG-005, variant: VAR-CF3018-3.0x18, market: MKT-US, language: LANG-en, packaging: PKG-POUCH,  label_revision: LBL-POUCH-001/REV-B,  status: ACTIVE}
+  - {config_id: CFG-006, variant: VAR-CF3018-3.0x18, market: MKT-EU, language: LANG-en, packaging: PKG-CARTON, label_revision: LBL-IFU-001/REV-D,    status: ACTIVE}
+  - {config_id: CFG-007, variant: VAR-CF3018-3.0x18, market: MKT-EU, language: LANG-de, packaging: PKG-CARTON, label_revision: LBL-IFU-001/REV-D,    status: ACTIVE}
+  # CFG-008: French EU IFU. (MKT-EU, LANG-fr) is not traced in the RTM: planned V-13 gap.
+  - {config_id: CFG-008, variant: VAR-CF3018-3.0x18, market: MKT-EU, language: LANG-fr, packaging: PKG-CARTON, label_revision: LBL-IFU-002/REV-A,    status: ACTIVE}
+  - {config_id: CFG-009, variant: VAR-CF3018-3.0x18, market: MKT-US, language: LANG-en, packaging: PKG-CARTON, label_revision: LBL-IFU-003/REV-B,    status: ACTIVE}
+  - {config_id: CFG-010, variant: VAR-CF3018-3.0x18, market: MKT-US, language: LANG-en, label_revision: LBL-POUCH-001/REV-B, status: ACTIVE}  # INTENTIONAL DEFECT DEF-04: packaging missing

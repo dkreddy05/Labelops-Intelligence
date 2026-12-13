@@ -1,0 +1,12 @@
+# TEST FIXTURE — INTENTIONAL DEFECT. SYNTHETIC — NOT REAL DATA. Not a real source record.
+defect_id: DEF-02
+title: Outdated revision reference
+replaces: LCM-CF3018@A.yaml
+change: ACTIVE configuration CFG-002 points to LBL-CARTON-001/REV-B, which is SUPERSEDED by REV-C.
+why_it_matters: >-
+  An active configuration must use the CURRENT revision; otherwise impact
+  analysis would follow outdated artwork.
+expected:
+  loadable: false
+  errors:
+    - {rule: LCM-05, subject: LCM-CF3018@A#CFG-002}

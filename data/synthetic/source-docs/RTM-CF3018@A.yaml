@@ -1,0 +1,143 @@
+# SYNTHETIC — NOT REAL DATA.
+# Illustrative prototype for LabelOps Intelligence (docs/source-docs/04-regulatory-traceability-matrix.md §5).
+# Every requirement is a SYNTHETIC PLACEHOLDER. None quotes, paraphrases or
+# represents a real regulation or standard. Market language scopes are demo
+# assumptions, not statements of legal language requirements.
+doc_id: RTM-CF3018
+doc_type: REG_TRACE_MATRIX
+title: CardioFlow Coronary Stent — Regulatory Traceability Matrix
+revision: A
+status: RELEASED
+effective_date: 2026-07-01
+product_ref: CF-3018
+owner_role: REGULATORY_AFFAIRS_LEAD
+synthetic: true
+synthetic_notice: "SYNTHETIC — NOT REAL DATA"
+approvals:
+  - approval_id: APR-SYN-0001
+    role: REGULATORY_AFFAIRS_LEAD
+    approver_id: USR-SYN-04
+    date: 2026-06-28
+  - approval_id: APR-SYN-0002
+    role: QUALITY
+    approver_id: USR-SYN-02
+    date: 2026-06-29
+change_history:
+  - revision: A
+    date: 2026-07-01
+    summary: Initial release
+
+sources:
+  label_content: LCS-CF3018@B
+  reference_data: REF-LABELOPS@A
+
+market_language_scope:
+  - market: MKT-EU
+    languages: [LANG-en, LANG-de]   # LANG-fr deliberately not traced (planned V-13 gap, CFG-008)
+  - market: MKT-US
+    languages: [LANG-en]
+
+requirements:
+  - req_id: REQ-SYN-001
+    requirement_version: 1
+    text: The label shall indicate the sterilization method used.
+    topic: STERILITY
+    applies_in: [MKT-EU, MKT-US]
+    source_ref: SRC-SYN-001
+    source_status: SYNTHETIC_PLACEHOLDER
+    assumed_source: "To be confirmed by Regulatory Affairs"
+    effective_date: 2026-07-01
+  - req_id: REQ-SYN-002
+    requirement_version: 1
+    text: The label shall indicate that the device is for single use.
+    topic: SINGLE_USE
+    applies_in: [MKT-EU, MKT-US]
+    source_ref: SRC-SYN-001
+    source_status: SYNTHETIC_PLACEHOLDER
+    assumed_source: "To be confirmed by Regulatory Affairs"
+    effective_date: 2026-07-01
+  - req_id: REQ-SYN-003
+    requirement_version: 1
+    text: The label shall show an expiry date.
+    topic: EXPIRY
+    applies_in: [MKT-EU, MKT-US]
+    source_ref: SRC-SYN-001
+    source_status: SYNTHETIC_PLACEHOLDER
+    assumed_source: "To be confirmed by Regulatory Affairs"
+    effective_date: 2026-07-01
+  - req_id: REQ-SYN-004
+    requirement_version: 1
+    text: The label shall state storage conditions.
+    topic: STORAGE
+    applies_in: [MKT-EU, MKT-US]
+    source_ref: SRC-SYN-001
+    source_status: SYNTHETIC_PLACEHOLDER
+    assumed_source: "To be confirmed by Regulatory Affairs"
+    effective_date: 2026-07-01
+
+trace_rows:
+  - row_id: ROW-001
+    req_id: REQ-SYN-001
+    market: MKT-EU
+    element: LCS-CF3018@B#LE-010
+    verification: &verified_ra
+      status: VERIFIED
+      origin: HUMAN
+      reviewer_role: REGULATORY_AFFAIRS_SPECIALIST
+      reviewer_id: USR-SYN-06
+      reviewed_on: 2026-06-25
+  - row_id: ROW-002
+    req_id: REQ-SYN-001
+    market: MKT-EU
+    element: LCS-CF3018@B#LE-011
+    verification: *verified_ra
+  - row_id: ROW-003
+    req_id: REQ-SYN-001
+    market: MKT-US
+    element: LCS-CF3018@B#LE-010
+    verification: *verified_ra
+  - row_id: ROW-004
+    req_id: REQ-SYN-001
+    market: MKT-US
+    element: LCS-CF3018@B#LE-011
+    verification: *verified_ra
+  - row_id: ROW-005
+    req_id: REQ-SYN-002
+    market: MKT-EU
+    element: LCS-CF3018@B#LE-012
+    verification: *verified_ra
+  - row_id: ROW-006
+    req_id: REQ-SYN-002
+    market: MKT-US
+    element: LCS-CF3018@B#LE-012
+    verification: *verified_ra
+  - row_id: ROW-007
+    req_id: REQ-SYN-002
+    market: MKT-EU
+    element: LCS-CF3018@B#LE-015
+    verification: *verified_ra
+  - row_id: ROW-008
+    req_id: REQ-SYN-002
+    market: MKT-US
+    element: LCS-CF3018@B#LE-015
+    verification: *verified_ra
+  - row_id: ROW-009
+    req_id: REQ-SYN-003
+    market: MKT-EU
+    element: LCS-CF3018@B#LE-013
+    verification: *verified_ra
+  - row_id: ROW-010
+    req_id: REQ-SYN-003
+    market: MKT-US
+    element: LCS-CF3018@B#LE-013
+    verification: *verified_ra
+  - row_id: ROW-011
+    req_id: REQ-SYN-004
+    market: MKT-EU
+    element: LCS-CF3018@B#LE-014
+    verification: *verified_ra
+  - row_id: ROW-012
+    req_id: REQ-SYN-004
+    market: MKT-US
+    element: LCS-CF3018@B#LE-014
+    verification: *verified_ra

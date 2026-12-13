@@ -1,0 +1,73 @@
+[project]
+name = "labelops-backend"
+version = "0.1.0"
+description = "LabelOps Intelligence backend: source documents, graph loader, PostgreSQL stores, Impact Engine and API (synthetic data only)"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "neo4j>=5.20,<6",
+    "PyYAML>=6.0,<7",
+    "sqlalchemy>=2.0,<3",
+    "psycopg[binary]>=3.2,<4",
+    "alembic>=1.14,<2",
+    "pgvector>=0.3,<1",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<9",
+    "httpx>=0.28,<1",
+    "ruff>=0.8,<1",
+    "mypy>=1.13,<2",
+    "types-PyYAML>=6,<7",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Neo4j and PostgreSQL integration tests are deselected by default and reported as NOT RUN.
+# Run them explicitly with: uv run pytest -m neo4j / uv run pytest -m postgres
+addopts = "-m 'not neo4j and not postgres' -ra"
+markers = [
+    "neo4j: integration test that needs a running Neo4j (fails, never skips, if Neo4j is unreachable)",
+    "postgres: integration test that needs a running PostgreSQL with pgvector",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Preserve existing Stage 1 files without formatting churn
+"app/graph_loader/*" = ["E501"]
+"app/graph_query/*" = ["E501"]
+"app/source_docs/*" = ["E501", "E741", "UP007"]
+"tests/integration/*" = ["E501"]
+"tests/unit/test_reader.py" = ["E501"]
+"tests/unit/test_validation.py" = ["E501"]
+"tests/unit/test_ids.py" = ["E501"]
+"tests/unit/test_projection.py" = ["E501"]
+"tests/unit/test_manifest.py" = ["E501"]
+"tests/unit/test_defects.py" = ["E501"]
+"tests/unit/test_graph_guards.py" = ["E501"]
+"tests/unit/test_oracle.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["app.source_docs.*", "app.graph_loader.*", "app.graph_query.*"]
+ignore_errors = true

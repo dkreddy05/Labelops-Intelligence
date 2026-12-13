@@ -1,0 +1,12 @@
+# TEST FIXTURE — INTENTIONAL DEFECT. SYNTHETIC — NOT REAL DATA. Not a real source record.
+defect_id: DEF-03
+title: Duplicate source reference
+replaces: REF-LABELOPS@A.yaml
+change: The regulatory source SRC-SYN-001 is defined twice, with different titles.
+why_it_matters: >-
+  Requirements cite SRC-SYN-001 as their defining source. Two definitions make
+  the evidence ambiguous; a MERGE-based load would silently collapse them.
+expected:
+  loadable: false
+  errors:
+    - {rule: REF-01, subject: REF-LABELOPS@A#SRC-SYN-001}

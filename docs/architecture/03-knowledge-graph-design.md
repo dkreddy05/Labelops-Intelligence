@@ -427,7 +427,14 @@ Consistency without distributed transactions (R1):
 3. Checksum written.
 4. PostgreSQL `COMPLETE` record.
 
-A reconciler repairs any crash between steps 2 and 4 by comparing checksums.
+A reconciler (`PostgresBuildStore.reconcile_build()` + `reconcile_build_with_neo4j()`) repairs any crash between steps 2 and 4 under a disjoint per-build advisory lock (`build_advisory_lock_key`, zero PG locks held during Neo4j I/O):
+
+- **Active `LOADING` protection:** `LOADING` with missing or `LOADING` Neo4j state remains `LOADING` (`ACTIVE_LOADING` → `409`) unless Neo4j explicitly wrote `FAILED` or an explicit `stale_after` threshold has elapsed (no arbitrary timeout is assumed).
+- **Availability isolation:** Neo4j connectivity/timeout/auth failures raise `Neo4jUnavailableError` (`503`) and are never treated as missing graphs.
+- **Historical `COMPLETE` protection:** Existing `COMPLETE` builds are never downgraded or overwritten; mismatches raise `BuildIntegrityError` (`409`).
+- **Safe promotion:** Transitioning `LOADING -> COMPLETE` requires `verify_build()` + manifest projection evidence (`VerifiedBuildEvidence`), never a single `GraphBuild` property alone.
+- **Loader-version pinning & strict verification (Scope 3):** `PostgresBuildStore`, `run_impact_assessment()`, and graph read routes (`/candidates`, `/gaps`) enforce exact canonical `LOADER_VERSION` compatibility (`IncompatibleBuildError` → `409`, no fallback to older builds). `verify_build()` + `read_back()` verify `build_id`, `manifest_id`, `loader_version`, `ruleset_version`, `state`, sha256 `checksum`, `node_count`, `rel_count`, target-node `b.build_id` ownership, zero cross-build edges, zero rogue labels/relationship types, and exact `INCLUDES` document targets.
+- **FastAPI lifespan, ownership & shutdown draining (Scope 4):** `create_app()` coordinates `UNINIT → READY → CLOSING → CLOSED` via `_LifecycleCoordinator` (`anyio.to_thread.run_sync` in `lifespan`, single-flight initialization with partial rollback on failure, active-request draining before disposing/closing only app-owned `Engine`/`Driver`, deferred post-drain disposal with `AppShutdownTimeoutError` + `ShutdownStatus` + `/health/ready` `shutdown_timed_out` when grace expires with active work, `503` fail-closed on `CLOSING`/`CLOSED`, `/health` liveness vs `/health/ready` readiness, and no automatic `init_schema()`). Scope 5 remains separate.
 
 ---
 

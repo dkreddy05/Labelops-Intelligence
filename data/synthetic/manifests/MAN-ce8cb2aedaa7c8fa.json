@@ -1,0 +1,64 @@
+{
+  "manifest_id": "MAN-ce8cb2aedaa7c8fa",
+  "ruleset_version": "SRC-RULES 1.0.0",
+  "entries": [
+    {
+      "doc_ref": "PS-CF3018@B",
+      "doc_id": "PS-CF3018",
+      "revision": "B",
+      "doc_type": "PRODUCT_SPEC",
+      "path": "source-docs/PS-CF3018@B.yaml",
+      "sha256": "9b142e7784222e0bcde1124a3d360fc174ceebf0df895408d82ece614aeb4229",
+      "status_at_freeze": "RELEASED"
+    },
+    {
+      "doc_ref": "ECO-1042@A",
+      "doc_id": "ECO-1042",
+      "revision": "A",
+      "doc_type": "ECO",
+      "path": "source-docs/ECO-1042@A.yaml",
+      "sha256": "d3dce273111b4de29b9636bca60f9be91852511cb3df3bd7c622177bbb1bc0c6",
+      "status_at_freeze": "RELEASED"
+    },
+    {
+      "doc_ref": "LCS-CF3018@B",
+      "doc_id": "LCS-CF3018",
+      "revision": "B",
+      "doc_type": "LABEL_CONTENT_SPEC",
+      "path": "source-docs/LCS-CF3018@B.yaml",
+      "sha256": "05378c10cb436b2ff08c05683d6f0b73993faf540bbaf47ad4e91142d6d3c768",
+      "status_at_freeze": "RELEASED"
+    },
+    {
+      "doc_ref": "RTM-CF3018@A",
+      "doc_id": "RTM-CF3018",
+      "revision": "A",
+      "doc_type": "REG_TRACE_MATRIX",
+      "path": "source-docs/RTM-CF3018@A.yaml",
+      "sha256": "5f6495a9482a6d8f5b9b5e12acb693ae5679c0c3e9652cff5757016fa5bc864a",
+      "status_at_freeze": "RELEASED"
+    },
+    {
+      "doc_ref": "LCM-CF3018@A",
+      "doc_id": "LCM-CF3018",
+      "revision": "A",
+      "doc_type": "LABEL_CONFIG_MATRIX",
+      "path": "source-docs/LCM-CF3018@A.yaml",
+      "sha256": "07ae74e480db408bf3cf2b157a4568374b358e790631cda6a0063a1d98c79763",
+      "status_at_freeze": "RELEASED"
+    },
+    {
+      "doc_ref": "REF-LABELOPS@A",
+      "doc_id": "REF-LABELOPS",
+      "revision": "A",
+      "doc_type": "REFERENCE_DATA",
+      "path": "source-docs/REF-LABELOPS@A.yaml",
+      "sha256": "35e8106f5350561770926659974e25749ae3b99ae8f0d0af8fff8654c44c53d2",
+      "status_at_freeze": "RELEASED"
+    }
+  ],
+  "frozen_at": "2026-12-07T18:09:34.992264Z",
+  "frozen_by": "SYSTEM:freeze_manifest.py",
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC — NOT REAL DATA"
+}

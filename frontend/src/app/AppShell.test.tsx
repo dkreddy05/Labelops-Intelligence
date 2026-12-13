@@ -19,6 +19,12 @@ const server = setupServer(
       checks: { postgres: "ok", neo4j: "ok" },
     }),
   ),
+  http.get("/api/impact-runs/:runId", ({ params }) =>
+    HttpResponse.json(
+      { detail: `impact run ${String(params.runId)} not found` },
+      { status: 404 },
+    ),
+  ),
 );
 
 beforeAll(() => {

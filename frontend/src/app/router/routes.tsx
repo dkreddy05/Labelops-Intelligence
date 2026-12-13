@@ -2,15 +2,16 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/app/layout/AppShell";
 import { RouteErrorBoundary } from "@/app/layout/RouteErrorBoundary";
+import { ImpactSessionHistoryProvider } from "@/modules/impact-engine";
 import { AsyncStatePanel } from "@/shared/components/AsyncStatePanel";
 import { MODULE_PATHS } from "./paths";
 
 const ImpactEnginePage = lazy(() =>
-  import("@/modules/impact-engine").then((mod) => ({ default: mod.ImpactEnginePlaceholderPage })),
+  import("@/modules/impact-engine").then((mod) => ({ default: mod.ImpactEngineWorkspacePage })),
 );
 const ImpactRunDetailPage = lazy(() =>
   import("@/modules/impact-engine").then((mod) => ({
-    default: mod.ImpactRunDetailPlaceholderPage,
+    default: mod.ImpactRunDetailPage,
   })),
 );
 const AuthoringPage = lazy(() =>
@@ -44,7 +45,13 @@ function LazyRoute({ children }: { children: React.ReactNode }) {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route element={<AppShell />}>
+      <Route
+        element={
+          <ImpactSessionHistoryProvider>
+            <AppShell />
+          </ImpactSessionHistoryProvider>
+        }
+      >
         <Route index element={<Navigate to={MODULE_PATHS.impactEngine} replace />} />
         <Route
           path={MODULE_PATHS.impactEngine}

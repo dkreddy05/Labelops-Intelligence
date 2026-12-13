@@ -1,0 +1,15 @@
+# TEST FIXTURE — INTENTIONAL DEFECT. SYNTHETIC — NOT REAL DATA. Not a real source record.
+defect_id: DEF-01
+title: Missing relationship
+replaces: RTM-CF3018@A.yaml
+change: Trace row ROW-011 (REQ-SYN-004 in MKT-EU satisfied by LE-014) is removed.
+why_it_matters: >-
+  REQ-SYN-004 applies in MKT-EU but no trace row covers it there. The missing
+  SATISFIED_BY link must be surfaced as a gap, never ignored.
+expected:
+  loadable: true          # a GAP does not block the manifest freeze (README §7.2)
+  errors: []
+  gaps:
+    - GAP:V-11:RTM-CF3018@A#REQ-SYN-004/MKT-EU
+    - GAP:V-13:LCM-CF3018@A#CFG-008   # the planned baseline gap is still present
+  satisfied_by_count: 11

@@ -1,0 +1,4 @@
+# Manifests pin SHA-256 hashes of the source-document files, so their bytes must
+# not change between checkouts (no CRLF conversion on Windows).
+data/** text eol=lf
+*.py text eol=lf

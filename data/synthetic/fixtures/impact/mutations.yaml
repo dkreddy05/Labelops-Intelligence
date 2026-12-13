@@ -1,0 +1,42 @@
+# SYNTHETIC — NOT REAL DATA
+# Impact Engine mutation test specifications (03-knowledge-graph-design.md §12.1 Phase 9)
+synthetic: true
+synthetic_notice: "SYNTHETIC — NOT REAL DATA"
+ruleset_version: "IMPACT-RULES 1.0.0"
+
+mutations:
+  - id: MUT-01
+    title: "Post-release link review flips LE-014/DF-02 from UNVERIFIED to VERIFIED"
+    link_review:
+      evidence_ref: "LCS-CF3018@B#LE-014/DF-02"
+      doc_ref: "LCS-CF3018@B"
+      previous_status: "UNVERIFIED"
+      new_status: "VERIFIED"
+      reviewer_id: "USR-SYN-06"
+      reviewer_role: "REGULATORY_AFFAIRS_SPECIALIST"
+      rationale: "Confirmed indirect sterilization effect on storage conditions"
+    expected:
+      le_014_classification: "REVIEW_REQUIRED"  # D10: VERIFIED + INDIRECT -> REVIEW_REQUIRED
+      le_014_status_basis: "REVIEW"
+
+  - id: MUT-02
+    title: "Post-release link review rejects LE-014/DF-02"
+    link_review:
+      evidence_ref: "LCS-CF3018@B#LE-014/DF-02"
+      doc_ref: "LCS-CF3018@B"
+      previous_status: "UNVERIFIED"
+      new_status: "REJECTED"
+      reviewer_id: "USR-SYN-06"
+      reviewer_role: "REGULATORY_AFFAIRS_SPECIALIST"
+      rationale: "Rejected AI suggestion after review"
+    expected:
+      le_014_excluded: true
+      le_014_effective_status: "REJECTED"
+      le_014_status_basis: "REVIEW"
+
+  - id: MUT-03
+    title: "RADIATION missing from CONDITIONAL value_map surfaces IE-06 gap"
+    expected:
+      le_011_classification: "REVIEW_REQUIRED"
+      gap_id: "GAP:IE-06:LCS-CF3018@B#LE-011/DF-01"
+      unmapped_gap_present: true

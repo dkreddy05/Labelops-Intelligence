@@ -1,0 +1,95 @@
+# SYNTHETIC — NOT REAL DATA.
+# Illustrative prototype for LabelOps Intelligence (docs/source-docs/01-product-specification.md §5).
+# Describes no real product, manufacturer or person. Released revision: never edit.
+doc_id: PS-CF3018
+doc_type: PRODUCT_SPEC
+title: CardioFlow Coronary Stent — Product Specification
+revision: B
+status: RELEASED
+effective_date: 2026-06-01
+supersedes: PS-CF3018@A
+product_ref: CF-3018
+owner_role: ENGINEERING_LEAD
+synthetic: true
+synthetic_notice: "SYNTHETIC — NOT REAL DATA"
+approvals:
+  - approval_id: APR-SYN-0001
+    role: ENGINEERING_LEAD
+    approver_id: USR-SYN-01
+    date: 2026-05-28
+  - approval_id: APR-SYN-0002
+    role: QUALITY
+    approver_id: USR-SYN-02
+    date: 2026-05-29
+change_history:
+  - revision: A
+    date: 2026-01-15
+    summary: Initial release
+  - revision: B
+    date: 2026-06-01
+    summary: Added storage condition parameter
+
+product:
+  product_ref: CF-3018
+  name: CardioFlow Coronary Stent
+  description: Synthetic coronary stent used only to demonstrate label impact analysis
+
+variants:
+  - variant_id: VAR-CF3018-3.0x18
+    diameter_mm: 3.0
+    length_mm: 18
+    status: ACTIVE
+    external_refs:
+      - source_system: ERP-SYN
+        source_record_id: ITEM-SYN-30018
+
+parameters:
+  - param_id: PARAM-STERIL-METHOD
+    name: Sterilization method
+    category: STERILIZATION
+    data_type: ENUM
+    allowed_values: [EO, RADIATION]
+    external_refs:
+      - source_system: DHF-SYN
+        source_record_id: DHF-SYN-0007
+    values:
+      - value_id: VAL-01
+        variant: VAR-CF3018-3.0x18
+        value: EO
+
+  - param_id: PARAM-SINGLE-USE
+    name: Single use
+    category: USAGE
+    data_type: BOOLEAN
+    values:
+      - value_id: VAL-01
+        variant: VAR-CF3018-3.0x18
+        value: true
+
+  - param_id: PARAM-SHELF-LIFE
+    name: Shelf life
+    category: SHELF_LIFE
+    data_type: NUMBER
+    unit: months
+    values:
+      - value_id: VAL-01
+        variant: VAR-CF3018-3.0x18
+        value: 24
+
+  - param_id: PARAM-STORAGE-COND
+    name: Storage condition
+    category: STORAGE
+    data_type: TEXT
+    values:
+      - value_id: VAL-01
+        variant: VAR-CF3018-3.0x18
+        value: Store in a cool, dry place
+
+  - param_id: PARAM-STENT-MATERIAL
+    name: Stent material
+    category: MATERIAL
+    data_type: TEXT
+    values:
+      - value_id: VAL-01
+        variant: VAR-CF3018-3.0x18
+        value: Cobalt-chromium alloy (synthetic)

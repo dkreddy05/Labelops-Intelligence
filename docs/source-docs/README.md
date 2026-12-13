@@ -120,7 +120,8 @@ Decision D1, [ADR-0003](../decisions/ADR-0003-identity-and-relationship-naming.m
   `CF-3018` → `CF3018`.
 - **Identity does not include the revision.** `CF3018:LE-014` is one entity
   across `LCS-CF3018@B` and `LCS-CF3018@C`. Evidence references carry the revision.
-- The characters `@`, `#` and `:` are reserved and never appear inside an ID.
+- The characters `@`, `#`, `:` and `|` are reserved and never appear inside an ID
+  (`|` separates the parts of a graph `link_uid`, ADR-0004).
 
 ### 4.2 Source-system IDs
 
@@ -240,8 +241,8 @@ not `REJECTED`. Every coverage rule in §7 uses this definition.
 
 - **Format:** YAML.
 - **Storage:** one file per document revision, named `<doc_id>@<revision>.yaml`,
-  e.g. `PS-CF3018@B.yaml` (ADR-0001). Proposed folder: `data/source-docs/`
-  (open item O-1).
+  e.g. `PS-CF3018@B.yaml` (ADR-0001). Folder: `data/synthetic/source-docs/`
+  (O-1, closed in Stage 1 decision S3).
 - A file with `status: RELEASED` is never edited again.
 
 Common header:
@@ -388,7 +389,7 @@ Open items:
 
 | # | Item | Owner |
 |---|---|---|
-| O-1 | Folder for the YAML data files (proposed `data/source-docs/`) | Tech lead |
+| O-1 | ~~Folder for the YAML data files~~ — closed: `data/synthetic/source-docs/` (Stage 1, S3) | Tech lead |
 | O-2 | Central controlled vocabulary for parameter `allowed_values` | Labeling + Engineering |
 | O-3 | Record-level synthetic flag for when real and synthetic data are mixed | Architect |
 | O-4 | Impact Engine classification rules and report contract (next phase) | Labeling + Regulatory Affairs, with the engine lead |

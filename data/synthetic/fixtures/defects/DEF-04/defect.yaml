@@ -1,0 +1,12 @@
+# TEST FIXTURE — INTENTIONAL DEFECT. SYNTHETIC — NOT REAL DATA. Not a real source record.
+defect_id: DEF-04
+title: Configuration with incomplete metadata
+replaces: LCM-CF3018@A.yaml
+change: A new ACTIVE configuration CFG-010 omits the required packaging field.
+why_it_matters: >-
+  Without packaging the configuration cannot be placed in the graph
+  (no USES_PACKAGING link); it must be rejected, not loaded half-complete.
+expected:
+  loadable: false
+  errors:
+    - {rule: SCHEMA, subject: LCM-CF3018@A, message_contains: CFG-010/packaging}

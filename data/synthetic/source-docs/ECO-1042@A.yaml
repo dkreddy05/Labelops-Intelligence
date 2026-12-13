@@ -1,0 +1,51 @@
+# SYNTHETIC — NOT REAL DATA.
+# Illustrative prototype for LabelOps Intelligence (docs/source-docs/02-engineering-change-order.md §7).
+# RELEASED means the request is frozen. It does NOT mean the change is approved;
+# change approval is a human CCB decision recorded elsewhere (ADR-0002).
+doc_id: ECO-1042
+doc_type: ECO
+title: Change sterilization method of CF-3018 from EO to radiation
+revision: A
+status: RELEASED
+effective_date: 2026-11-04
+product_ref: CF-3018
+owner_role: MANUFACTURING_ENGINEER
+synthetic: true
+synthetic_notice: "SYNTHETIC — NOT REAL DATA"
+approvals:            # release of the request document, not approval of the change
+  - approval_id: APR-SYN-0001
+    role: MANUFACTURING_ENGINEER
+    approver_id: USR-SYN-07
+    date: 2026-11-03
+  - approval_id: APR-SYN-0002
+    role: QUALITY
+    approver_id: USR-SYN-02
+    date: 2026-11-04
+change_history:
+  - revision: A
+    date: 2026-11-04
+    summary: Initial issue
+
+request:
+  reason_for_change: "Synthetic scenario: supplier consolidation of sterilization services"
+  requested_by_role: MANUFACTURING_ENGINEER
+  requested_by_id: USR-SYN-07
+  date_raised: 2026-11-02
+
+baseline:
+  product_spec: PS-CF3018@B
+
+changes:
+  - change_id: CHG-01
+    parameter: PS-CF3018@B#PARAM-STERIL-METHOD
+    variant_scope: ALL_ACTIVE
+    old_value: EO
+    new_value: RADIATION
+    rationale: "Synthetic rationale: move to radiation sterilization"
+
+declared_impacts:   # deliberately incomplete (02 §7): shows declared vs computed scope
+  - element_ref: LCS-CF3018@B#LE-010
+    note: Sterilization symbol on carton and pouch
+
+effectivity:
+  type: FIRST_LOT_AFTER_IMPLEMENTATION
